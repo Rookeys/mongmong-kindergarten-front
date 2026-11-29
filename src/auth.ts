@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios"
 import { NextAuthOptions, DefaultSession } from "next-auth"
 import type { JWT } from "next-auth/jwt"
 import GoogleProvider from "next-auth/providers/google"
@@ -51,6 +52,11 @@ function saveTokens(token: JWT, data: AuthTokenResponseDto): JWT {
   }
 }
 
+/** 백엔드가 Refresh Token을 거절했는지 (만료·폐기된 토큰, 비활성·탈퇴한 계정) */
+function isRefreshRejected(error: unknown) {
+  return isAxiosError(error) && [400, 401, 403, 404].includes(error.response?.status ?? 0)
+}
+
 export const authOptions: NextAuthOptions = {
   session: {
     strategy: "jwt"
@@ -100,7 +106,11 @@ export const authOptions: NextAuthOptions = {
 
       try {
         return saveTokens(token, await refreshAccessToken(token.refresh_token))
-      } catch {
+      } catch (error) {
+        // 백엔드 재배포·네트워크 문제로는 로그아웃시키지 않는다. 다음 요청에서 다시 갱신한다
+        if (!isRefreshRejected(error)) {
+          return token
+        }
         return { ...token, access_token: undefined, refresh_token: undefined, error: "RefreshTokenExpired" }
       }
     },
@@ -127,4 +137,13 @@ export const authOptions: NextAuthOptions = {
     }
   },
   secret: process.env.AUTH_SECRET
+}
+
+/**
+ * 서버 컴포넌트에서 세션을 읽을 때 쓴다. 서버 컴포넌트는 쿠키를 바꿀 수 없어서, 여기서 토큰을 갱신하면
+ * 새 Refresh Token이 저장되지 않고 사라진다. 갱신은 /api/auth/session(브라우저의 getSession)에서만 한다.
+ */
+export const readOnlyAuthOptions: NextAuthOptions = {
+  ...authOptions,
+  callbacks: { ...authOptions.callbacks, jwt: ({ token }) => token }
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getLocale } from "next-intl/server"
 import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { readOnlyAuthOptions } from "@/auth"
 import { ModalRoot } from "@/components/modal/ModalRoot"
 import NextAuthSessionProvider from "@/lib/providers/NextAuthSessionProvider"
 import ReactQueryProvider from "@/lib/providers/ReactQueryProvider"
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function LocaleLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLocale()
   const messages = await getMessages()
-  const session = await getServerSession(authOptions)
+  const session = await getServerSession(readOnlyAuthOptions)
 
   return (
     // Figma 화면이 디자인시스템 Dark 색 모드 기준이라 Dark 테마로 고정한다

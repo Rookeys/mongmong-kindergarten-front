@@ -18,6 +18,8 @@ export interface UpdateMeRequestDto {
    * @maxLength 20
    */
   friendInviteCode?: string
+  /** 이용약관·개인정보 처리방침 동의와 만 14세 이상 확인 (가입 화면). 처음 동의한 시각을 남긴다 */
+  agreedToTerms?: boolean
   /** 선택한 질문 시리즈 ID */
   questionSeriesId?: string
 }

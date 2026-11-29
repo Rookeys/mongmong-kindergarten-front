@@ -261,7 +261,7 @@ export const useAuthKakaoLogin = <TError = ErrorType<ErrorResponseDto>, TContext
   return useMutation(getAuthKakaoLoginMutationOptions(options), queryClient)
 }
 /**
- * Access Token이 만료되면(AUTH_TOKEN_EXPIRED) Refresh Token으로 새 토큰 쌍을 받는다. 쓴 Refresh Token은 폐기되므로 응답의 새 값으로 바꿔 저장한다. 같은 토큰으로 동시에 요청하면 하나만 성공하므로 갱신 요청은 한 번만 보낸다.
+ * Access Token이 만료되면(AUTH_TOKEN_EXPIRED) Refresh Token으로 새 토큰 쌍을 받는다. 쓴 Refresh Token은 60초 뒤 못 쓰게 되므로 응답의 새 값으로 바꿔 저장한다. 60초 안에 같은 토큰으로 다시 요청하면 또 다른 새 토큰 쌍을 받는다.
  * @summary 토큰 갱신
  */
 export const authRefresh = (
@@ -311,7 +311,7 @@ export type AuthRefreshMutationError = ErrorType<ErrorResponseDto>
 export type AuthRefreshMutationVariables = { data: BodyType<RefreshTokenRequestDto> }
 
 /**
- * Access Token이 만료되면(AUTH_TOKEN_EXPIRED) Refresh Token으로 새 토큰 쌍을 받는다. 쓴 Refresh Token은 폐기되므로 응답의 새 값으로 바꿔 저장한다. 같은 토큰으로 동시에 요청하면 하나만 성공하므로 갱신 요청은 한 번만 보낸다.
+ * Access Token이 만료되면(AUTH_TOKEN_EXPIRED) Refresh Token으로 새 토큰 쌍을 받는다. 쓴 Refresh Token은 60초 뒤 못 쓰게 되므로 응답의 새 값으로 바꿔 저장한다. 60초 안에 같은 토큰으로 다시 요청하면 또 다른 새 토큰 쌍을 받는다.
  * @summary 토큰 갱신
  */
 export const useAuthRefresh = <TError = ErrorType<ErrorResponseDto>, TContext = unknown>(
@@ -551,7 +551,7 @@ export const useAuthUpdateMe = <TError = ErrorType<ErrorResponseDto>, TContext =
   return useMutation(getAuthUpdateMeMutationOptions(options), queryClient)
 }
 /**
- * 계정을 소프트 삭제(status=deleted)하고 모든 기기의 Refresh Token을 폐기한다. 이메일·카카오 연결을 비우므로 같은 이메일·카카오 계정으로 새로 가입할 수 있다(이전 기록은 이어지지 않음). 탈퇴한 사용자의 일지는 휴게실에서 내려간다.
+ * 계정과 일지·캐릭터·꿈조각 이력·설정을 바로 지운다(되돌릴 수 없음). 같은 카카오 계정으로 다시 가입하면 새 계정이 된다.
  * @summary 본인 탈퇴
  */
 export const authWithdraw = (options?: SecondParameter<typeof apiInstance>, signal?: AbortSignal) => {
@@ -583,7 +583,7 @@ export type AuthWithdrawMutationResult = NonNullable<Awaited<ReturnType<typeof a
 export type AuthWithdrawMutationError = ErrorType<ErrorResponseDto>
 
 /**
- * 계정을 소프트 삭제(status=deleted)하고 모든 기기의 Refresh Token을 폐기한다. 이메일·카카오 연결을 비우므로 같은 이메일·카카오 계정으로 새로 가입할 수 있다(이전 기록은 이어지지 않음). 탈퇴한 사용자의 일지는 휴게실에서 내려간다.
+ * 계정과 일지·캐릭터·꿈조각 이력·설정을 바로 지운다(되돌릴 수 없음). 같은 카카오 계정으로 다시 가입하면 새 계정이 된다.
  * @summary 본인 탈퇴
  */
 export const useAuthWithdraw = <TError = ErrorType<ErrorResponseDto>, TContext = unknown>(

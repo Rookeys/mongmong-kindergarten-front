@@ -1,5 +1,5 @@
 import axios, { AxiosError, type AxiosRequestConfig } from "axios"
-import { getSession } from "next-auth/react"
+import { getSession, signOut } from "next-auth/react"
 import type { ErrorResponseDto } from "./generated/model"
 
 const axiosInstance = axios.create({
@@ -42,6 +42,10 @@ axiosInstance.interceptors.response.use(undefined, async (error: AxiosError) => 
   const session = await getSession()
   setAccessToken(session?.access_token)
   if (!session?.access_token) {
+    // 로그인이 완전히 끝난 상태(Refresh Token 만료)면 로그인 화면으로 보낸다
+    if (session?.error) {
+      await signOut({ callbackUrl: "/auth/sign-in" })
+    }
     throw error
   }
   return axiosInstance({ ...request, isRetry: true } as AxiosRequestConfig)
