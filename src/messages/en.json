@@ -29,7 +29,8 @@
     "confirmButton": "Thanks!",
     "bridge": "Writing a letter\njust for {name}..",
     "inviteCodeLabel": "Friend invite code (optional)",
-    "inviteCodePlaceholder": "Enter an invite code if you have one"
+    "inviteCodePlaceholder": "Enter an invite code if you have one",
+    "agreement": "(Required) I am 14 or older and agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>."
   },
   "tab": {
     "home": "Home",
@@ -43,7 +44,11 @@
     "openLetter": "Read {name}'s letter",
     "arrivalTitle": "A letter has arrived\nWant to open it?",
     "arrivalOpen": "Open",
-    "arrivalLater": "Later"
+    "arrivalLater": "Later",
+    "graduate": "Graduate {name}",
+    "notices": "Notices",
+    "questions": "Question list",
+    "settings": "Settings"
   },
   "letter": {
     "title": "{name}'s letter",
@@ -69,7 +74,8 @@
     "costInsufficientDescription": "Watch an ad to collect dream pieces?",
     "costLater": "Later",
     "costUse": "Use",
-    "costWatchAd": "Watch ad"
+    "costWatchAd": "Watch ad",
+    "characterReply": "See {name}'s reply"
   },
   "mood": {
     "good": "Good",
@@ -204,12 +210,12 @@
     "setLetterIsPrivateSns": "Allow SNS feature",
     "setLetterIsPrivateSnsDescription": "Your letters may be featured on our Instagram feed.",
     "pushEnabled": "Push notifications",
-    "pushEnabledDescription": "We'll let you know when a letter arrives.",
+    "pushEnabledDescription": "Notifications are coming soon.",
     "language": "Language",
     "logout": "Log out",
     "withdraw": "Delete account",
     "withdrawTitle": "Delete your account?",
-    "withdrawDescription": "Your letters and character history will be removed. Signing up again with the same account starts fresh.",
+    "withdrawDescription": "Your letters, character and all other records are deleted right away and cannot be restored.",
     "withdrawConfirm": "Delete",
     "cancel": "Cancel"
   },
@@ -217,10 +223,12 @@
     "errorTitle": "Couldn't load this screen",
     "retry": "Try again",
     "pickDate": "Choose a date",
-    "adNotReady": "Ads aren't ready yet. (AdMob integration needed)",
+    "adNotReady": "Ads aren't ready yet.",
     "confirm": "Done",
     "comingSoon": "This feature is still being built.",
-    "restDay": "February 29 is a day off."
+    "restDay": "February 29 is a day off.",
+    "notFoundTitle": "We couldn't find that page",
+    "goHome": "Go home"
   },
   "questions": {
     "title": "Question list",
@@ -248,5 +256,31 @@
     "loginDescription": "Start with Kakao to save your reply from today.",
     "later": "Later",
     "login": "Log in"
+  },
+  "legal": {
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "contact": "Contact"
+  },
+  "install": {
+    "title": "Install as an app",
+    "guideTitle": "Add to your home screen",
+    "guide": "iPhone: In Safari, tap Share and choose “Add to Home Screen”.\nAndroid: In the Chrome menu, choose “Add to Home screen”.",
+    "close": "Got it"
+  },
+  "graduation": {
+    "title": "Graduation",
+    "ready": "It's been a year with {name}!\nIt's time to graduate.",
+    "notReady": "It's not time to graduate yet.",
+    "graduate": "Graduate",
+    "newCharacter": "Congratulations to {graduated}!\nYou met a new friend, {name}.",
+    "viewCard": "View graduation card",
+    "goHome": "Meet your new friend"
+  },
+  "aiReply": {
+    "title": "{name}'s reply",
+    "myLetter": "Your letter",
+    "empty": "No reply has arrived yet.\n{name} is reading your letter with care.",
+    "from": "From. {name}"
   }
 }

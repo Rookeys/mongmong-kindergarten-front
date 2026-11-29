@@ -8,7 +8,7 @@ import CharacterFace from "@/components/CharacterFace"
 import LoadingScreen from "@/components/LoadingScreen"
 import { formatDotDate } from "@/utils/date"
 
-/** 꿈조각을 받거나 쓴 기록. TODO: Figma 화면이 없어 디자인시스템 ListRow로 임시 구현 (TODO.md) */
+/** 꿈조각을 받거나 쓴 기록. TODO: Figma 화면이 없어 디자인시스템 ListRow로 임시 구현 (docs/designer-request.md) */
 export default function RewardHistoryScreen() {
   const t = useTranslations("rewardHistory")
   const { data: history } = useRewardFindMyHistory()

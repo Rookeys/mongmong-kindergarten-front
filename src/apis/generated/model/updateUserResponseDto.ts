@@ -50,10 +50,10 @@ export interface UpdateUserResponseDto {
    */
   questionSeriesId: string | null
   /**
-   * 탈퇴 요청 일시
+   * 약관 동의 일시
    * @nullable
    */
-  deletedRequestAt: string | null
+  termsAgreedAt: string | null
   /** 생성 일시 */
   createdDate: string
   /** 수정 일시 */

@@ -62,7 +62,7 @@ export default function RewardsScreen() {
         disabled={attendance.isChecked}
         onClick={() => setOpenSheet("attendance")}
       />
-      {/* TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (TODO.md) */}
+      {/* TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (docs/designer-request.md) */}
       <RewardRow
         title={t("ad")}
         buttonLabel={t("receive", { count: AD_REWARD })}

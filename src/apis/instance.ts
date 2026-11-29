@@ -1,5 +1,6 @@
 import axios, { AxiosError, type AxiosRequestConfig } from "axios"
-import { getSession } from "next-auth/react"
+import type { Session } from "next-auth"
+import { getSession, signOut } from "next-auth/react"
 import type { ErrorResponseDto } from "./generated/model"
 
 const axiosInstance = axios.create({
@@ -12,6 +13,16 @@ const axiosInstance = axios.create({
  * 세션이 바뀌면 AccessTokenSync(src/lib/providers)가 여기 넣어 두고, 요청마다 붙인다.
  */
 let accessToken: string | undefined
+// 여러 요청이 함께 401을 받아도 세션 조회(토큰 갱신)와 로그아웃은 한 번만 한다
+let sessionRequest: Promise<Session | null> | undefined
+let isSigningOut = false
+
+function readSession() {
+  sessionRequest ??= getSession().finally(() => {
+    sessionRequest = undefined
+  })
+  return sessionRequest
+}
 
 export function setAccessToken(token: string | undefined) {
   accessToken = token
@@ -20,7 +31,7 @@ export function setAccessToken(token: string | undefined) {
 axiosInstance.interceptors.request.use(async (config) => {
   // 첫 요청이 AccessTokenSync보다 먼저 나가는 경우를 위해, 토큰이 없으면 세션에서 한 번 읽는다
   if (!accessToken && typeof window !== "undefined") {
-    accessToken = (await getSession())?.access_token
+    accessToken = (await readSession())?.access_token
   }
   if (accessToken) {
     config.headers.Authorization = `Bearer ${accessToken}`
@@ -39,9 +50,14 @@ axiosInstance.interceptors.response.use(undefined, async (error: AxiosError) => 
     throw error
   }
 
-  const session = await getSession()
+  const session = await readSession()
   setAccessToken(session?.access_token)
   if (!session?.access_token) {
+    // 로그인이 완전히 끝난 상태(Refresh Token 만료)면 로그인 화면으로 보낸다
+    if (session?.error && !isSigningOut) {
+      isSigningOut = true
+      await signOut({ callbackUrl: "/auth/sign-in" })
+    }
     throw error
   }
   return axiosInstance({ ...request, isRetry: true } as AxiosRequestConfig)

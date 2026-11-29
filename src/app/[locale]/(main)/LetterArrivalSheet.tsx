@@ -11,7 +11,7 @@ const DISMISSED_STORAGE_KEY = "letter-arrival-dismissed-date"
 
 /**
  * 오늘 편지에 아직 답장하지 않았으면 홈에 들어올 때 하루 한 번 띄운다 (Figma "편지 도착").
- * TODO: 언제 띄울지 Figma에 기준이 없어 임시 구현 (TODO.md). localStorage는 막혀 있을 수 있어 실패는 무시
+ * TODO: 언제 띄울지 Figma에 기준이 없어 임시 구현 (docs/designer-request.md). localStorage는 막혀 있을 수 있어 실패는 무시
  */
 export default function LetterArrivalSheet() {
   const t = useTranslations("home")

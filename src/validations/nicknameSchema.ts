@@ -11,7 +11,9 @@ export const nicknameSchema = (t: (key: NicknameMessageKey) => string) =>
       .min(2, { message: t("nameConditions1") })
       .max(8, { message: t("nameConditions1") }),
     /** 친구 초대 코드 (선택) */
-    friendInviteCode: z.string().trim().max(20)
+    friendInviteCode: z.string().trim().max(20),
+    /** 만 14세 이상 확인, 이용약관·개인정보 처리방침 동의 (필수) */
+    agreedToTerms: z.boolean().refine((agreed) => agreed)
   })
 
 export type NicknameFormValues = z.infer<ReturnType<typeof nicknameSchema>>

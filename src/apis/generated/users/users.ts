@@ -404,7 +404,7 @@ export const useUserUpdate = <TError = ErrorType<ErrorResponseDto>, TContext = u
   return useMutation(getUserUpdateMutationOptions(options), queryClient)
 }
 /**
- * 사용자를 소프트 삭제(status=deleted) 처리합니다.
+ * 사용자와 모든 기록을 바로 지웁니다(되돌릴 수 없음).
  * @summary 사용자 삭제
  */
 export const userRemove = (id: string, options?: SecondParameter<typeof apiInstance>, signal?: AbortSignal) => {
@@ -439,7 +439,7 @@ export type UserRemoveMutationError = ErrorType<ErrorResponseDto>
 export type UserRemoveMutationVariables = { id: string }
 
 /**
- * 사용자를 소프트 삭제(status=deleted) 처리합니다.
+ * 사용자와 모든 기록을 바로 지웁니다(되돌릴 수 없음).
  * @summary 사용자 삭제
  */
 export const useUserRemove = <TError = ErrorType<ErrorResponseDto>, TContext = unknown>(

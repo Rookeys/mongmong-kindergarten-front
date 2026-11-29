@@ -28,7 +28,8 @@
     "confirmButton": "고마워!",
     "bridge": "{name}님을 위해\n열심히 편지 쓰는 중..",
     "inviteCodeLabel": "친구 초대 코드 (선택)",
-    "inviteCodePlaceholder": "받은 초대 코드가 있다면 입력해 주세요"
+    "inviteCodePlaceholder": "받은 초대 코드가 있다면 입력해 주세요",
+    "agreement": "(필수) 만 14세 이상이며 <terms>이용약관</terms>과 <privacy>개인정보 처리방침</privacy>에 동의해요."
   },
   "tab": {
     "home": "홈",
@@ -42,7 +43,11 @@
     "openLetter": "{name}의 편지 보기",
     "arrivalTitle": "편지가 도착했어요\n편지를 열어볼까요?",
     "arrivalOpen": "열어보기",
-    "arrivalLater": "다음에"
+    "arrivalLater": "다음에",
+    "graduate": "{name} 졸업시키기",
+    "notices": "공지사항",
+    "questions": "질문 리스트",
+    "settings": "설정"
   },
   "letter": {
     "title": "{name}의 편지",
@@ -68,7 +73,8 @@
     "costInsufficientDescription": "광고보고 꿈 조각을 모을까요?",
     "costLater": "다음에",
     "costUse": "사용하기",
-    "costWatchAd": "광고 보기"
+    "costWatchAd": "광고 보기",
+    "characterReply": "{name}의 답장 보기"
   },
   "mood": {
     "good": "기분 좋아",
@@ -203,12 +209,12 @@
     "setLetterIsPrivateSns": "SNS 소개 동의",
     "setLetterIsPrivateSnsDescription": "보낸 편지가 인스타그램 피드에 소개될 수 있어요.",
     "pushEnabled": "푸시 알림",
-    "pushEnabledDescription": "편지가 도착하면 알려드려요.",
+    "pushEnabledDescription": "알림 기능을 준비하고 있어요.",
     "language": "언어",
     "logout": "로그아웃",
     "withdraw": "탈퇴하기",
     "withdrawTitle": "정말 탈퇴할까요?",
-    "withdrawDescription": "탈퇴하면 편지와 캐릭터 기록이 사라져요. 같은 계정으로 다시 가입하면 새 계정으로 시작해요.",
+    "withdrawDescription": "탈퇴하면 편지와 캐릭터 등 모든 기록이 바로 삭제되고 되돌릴 수 없어요.",
     "withdrawConfirm": "탈퇴하기",
     "cancel": "취소"
   },
@@ -216,10 +222,12 @@
     "errorTitle": "화면을 불러오지 못했어요",
     "retry": "다시 시도",
     "pickDate": "날짜를 선택해주세요",
-    "adNotReady": "광고는 아직 준비 중이에요. (AdMob 연동 필요)",
+    "adNotReady": "광고는 아직 준비 중이에요.",
     "confirm": "확인",
     "comingSoon": "아직 만들고 있는 기능이에요.",
-    "restDay": "2월 29일은 하루 쉬는 날이에요."
+    "restDay": "2월 29일은 하루 쉬는 날이에요.",
+    "notFoundTitle": "찾을 수 없는 화면이에요",
+    "goHome": "홈으로"
   },
   "questions": {
     "title": "질문 리스트",
@@ -247,5 +255,31 @@
     "loginDescription": "카카오로 시작하면 오늘 답장부터 기록할 수 있어요.",
     "later": "다음에",
     "login": "로그인"
+  },
+  "legal": {
+    "terms": "이용약관",
+    "privacy": "개인정보 처리방침",
+    "contact": "문의"
+  },
+  "install": {
+    "title": "앱으로 설치하기",
+    "guideTitle": "홈 화면에 추가해 주세요",
+    "guide": "iPhone: Safari에서 공유 버튼을 누르고 ‘홈 화면에 추가’를 선택해요.\nAndroid: Chrome 메뉴에서 ‘홈 화면에 추가’를 선택해요.",
+    "close": "확인했어요"
+  },
+  "graduation": {
+    "title": "졸업",
+    "ready": "{name}와 함께한 지 1년이 됐어요!\n이제 졸업할 시간이에요.",
+    "notReady": "아직 졸업할 때가 아니에요.",
+    "graduate": "졸업하기",
+    "newCharacter": "{graduated}의 졸업을 축하해요!\n새 친구 {name}를 만났어요.",
+    "viewCard": "졸업 카드 보기",
+    "goHome": "새 친구 만나러 가기"
+  },
+  "aiReply": {
+    "title": "{name}의 답장",
+    "myLetter": "내가 보낸 편지",
+    "empty": "아직 답장이 도착하지 않았어요.\n{name}가 편지를 소중히 읽고 있어요.",
+    "from": "From. {name}"
   }
 }
