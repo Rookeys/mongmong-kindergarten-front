@@ -56,10 +56,10 @@ Figma에 화면이나 동작 기준이 없어 프론트에서 먼저 만들어 �
 
 백엔드 할 일은 백엔드 레포 `TODO.md`에 있다. 프론트 할 일은 이 파일 하나로 본다.
 
-앱은 `<html data-theme="dark">`(Figma Dark 색 모드)로 `@kojaem/mongmong`(0.0.8) 컴포넌트를 그대로 쓴다. 화면에서 덮어쓰는 색·크기는 없다.
+앱은 `<html data-theme="dark">`(Figma Dark 색 모드)로 `@kojaem/mongmong`(0.0.9) 컴포넌트를 그대로 쓴다. 화면에서 덮어쓰는 색·크기는 없다.
 부족한 점이 생기면 프론트에서 덮어쓰지 말고 여기에 적은 뒤 디자인시스템에서 고친다.
 
-- Figma Dark `Text/Brand`(#8e87f7)와 맞추려고 `globals.css`의 `--color-text-brand`를 `purple-400`으로 먼저 바꿨다. 디자인시스템 PR(`feature/text-brand-token-kojaem`)이 배포되면 이 줄을 지운다.
+- `globals.css`의 `--color-text-brand`(`purple-400`)는 디자인시스템을 덮어쓰는 값이 아니라 앱 Tailwind 색 토큰이다. 디자인시스템 0.0.9의 Dark `text.brand`(#8E87F7)와 같은 값이니 지우지 말고 같이 맞춘다.
 - Figma 기준으로 DatePicker 달력은 어두운 화면 위에, 밝은 바텀시트 안에는 휠을 쓴다
 - Modal: 버튼 두 개가 모달 폭을 채우지 않고 글자가 길면 줄바꿈되며("로그인하기"), 밝은 모달 위 제목·설명 글자색이 흐리게 보인다 → Figma Modal과 비교 확인 필요
 
