@@ -31,4 +31,4 @@ pnpm api:generate  # 레포의 openapi.json으로 다시 생성
 - `src/components/` 여러 화면이 같이 쓰는 컴포넌트
 - `src/messages/` 번역 문구
 
-남은 일과 확인할 것은 `TODO.md`.
+할 일은 `TODO.md`, 배포는 `docs/deploy.md`, 디자이너에게 요청할 것은 `docs/designer-request.md`.
