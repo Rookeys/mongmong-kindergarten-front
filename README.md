@@ -22,12 +22,13 @@ pnpm api:generate  # 레포의 openapi.json으로 다시 생성
 
 - 요청은 `src/apis/instance.ts`(axios) 하나로 나간다. 브라우저에서만 쓰며, next-auth 세션의 토큰을 붙이고 401이면 세션을 갱신해 한 번 다시 보낸다.
 - 화면 데이터는 클라이언트 컴포넌트에서 생성된 훅(`useXxx`)으로 가져온다. 서버 컴포넌트(`page.tsx`)는 `requireSession()`으로 로그인만 확인한다.
-- 조회 실패는 `src/app/[locale]/error.tsx`가 보여주고, 저장(mutation) 실패는 각 화면에서 `getErrorMessage(error)`로 보여준다.
+- 조회 실패는 `src/app/[locale]/error.tsx`가 보여주고, 저장(mutation) 실패는 각 화면에서 `useErrorMessage()`로 보여준다. 문구는 `src/messages`의 `error`에 백엔드 에러 코드별로 넣는다.
 
 ## 폴더
 
 - `src/app/[locale]/(main)/` 하단 탭바가 있는 탭 화면 (홈·일지·꾸미기·휴게실·원장실)
 - `src/app/[locale]/…/XxxScreen.tsx` 화면 본체 (클라이언트), 같은 폴더의 작은 컴포넌트는 그 화면 전용
+- `src/app/[locale]/admin/` 관리자 화면 (관리자만, 한국어). 설정에 "관리자" 메뉴가 보인다
 - `src/components/` 여러 화면이 같이 쓰는 컴포넌트
 - `src/messages/` 번역 문구
 
