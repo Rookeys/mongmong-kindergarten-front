@@ -16,6 +16,7 @@ import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import AccountActions from "./AccountActions"
 import InstallGuide from "./InstallGuide"
+import PushToggleRow from "./PushToggleRow"
 import SettingToggleRow from "./SettingToggleRow"
 
 const LOCALE_LABELS: Record<LocaleType, string> = { ko: "한국어", en: "English", ja: "日本語" }
@@ -66,13 +67,7 @@ export default function SettingsScreen() {
         disabled={updateSetting.isPending}
         onChange={(allowSns) => saveSetting({ setLetterIsPrivateSns: !allowSns })}
       />
-      <SettingToggleRow
-        title={t("pushEnabled")}
-        description={t("pushEnabledDescription")}
-        checked={setting.pushEnabled}
-        disabled={updateSetting.isPending}
-        onChange={(pushEnabled) => saveSetting({ pushEnabled })}
-      />
+      <PushToggleRow setting={setting} />
       <ListRow
         padding="l"
         title={t("language")}

@@ -2077,6 +2077,53 @@
         "summary": "공지 삭제 (관리자용)",
         "tags": ["notices"]
       }
+    },
+    "/api/v1/push/config": {
+      "get": {
+        "description": "구독에 쓰는 공개키. 서버에 푸시가 설정되지 않았으면 null.",
+        "operationId": "pushGetConfig",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/GetPushConfigResponseDto" } } }
+          },
+          "401": {
+            "description": "- `AUTH_TOKEN_MISSING`: 인증 토큰이 없습니다.\n- `AUTH_TOKEN_EXPIRED`: 인증 토큰이 만료되었습니다.\n- `AUTH_TOKEN_INVALID`: 유효하지 않은 인증 토큰입니다.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponseDto" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "푸시 설정 조회",
+        "tags": ["push"]
+      }
+    },
+    "/api/v1/push/subscriptions": {
+      "post": {
+        "description": "같은 endpoint로 다시 보내면 갱신한다. 해지는 브라우저에서 하면 되고, 해지된 구독은 다음 발송 때 지운다.",
+        "operationId": "pushSubscribe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreatePushSubscriptionRequestDto" } }
+          }
+        },
+        "responses": {
+          "204": { "description": "등록 성공" },
+          "400": {
+            "description": "- `VALIDATION_FAILED`: 요청 값이 올바르지 않습니다.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponseDto" } } }
+          },
+          "401": {
+            "description": "- `AUTH_TOKEN_MISSING`: 인증 토큰이 없습니다.\n- `AUTH_TOKEN_EXPIRED`: 인증 토큰이 만료되었습니다.\n- `AUTH_TOKEN_INVALID`: 유효하지 않은 인증 토큰입니다.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponseDto" } } }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "이 기기의 푸시 구독 등록",
+        "tags": ["push"]
+      }
     }
   },
   "info": {
@@ -3647,6 +3694,30 @@
           "statusCode": { "type": "number", "description": "HTTP 상태 코드", "example": 200 }
         },
         "required": ["message", "id", "statusCode"]
+      },
+      "GetPushConfigResponseDto": {
+        "type": "object",
+        "properties": {
+          "publicKey": {
+            "type": "string",
+            "description": "VAPID 공개키. 서버에 푸시가 설정되지 않았으면 null",
+            "nullable": true
+          }
+        },
+        "required": ["publicKey"]
+      },
+      "CreatePushSubscriptionRequestDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "알림 서버 주소",
+            "example": "https://fcm.googleapis.com/fcm/send/abc"
+          },
+          "p256dh": { "type": "string", "description": "암호화 공개키 (keys.p256dh)" },
+          "auth": { "type": "string", "description": "암호화 인증 값 (keys.auth)" }
+        },
+        "required": ["endpoint", "p256dh", "auth"]
       }
     }
   }

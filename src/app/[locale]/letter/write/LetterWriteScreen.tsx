@@ -112,16 +112,7 @@ export default function LetterWriteScreen({ date }: { date?: string }) {
         />
       </Link>
 
-      {writtenLetter && (
-        <Link href={`/letter/${writtenLetter.id}/ai-replies`} className="block">
-          <ListRow
-            padding="l"
-            leadingAsset={<CharacterFace />}
-            title={t("characterReply", { name: character.characterType.name })}
-            trailingAccessory={<span aria-hidden>›</span>}
-          />
-        </Link>
-      )}
+      {/* AI 답장은 보류라서 들어가는 버튼(/letter/[id]/ai-replies)을 숨겼다 (TODO.md "보류") */}
 
       <PreviousLetters letters={previousLetters} />
 

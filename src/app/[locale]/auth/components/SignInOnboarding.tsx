@@ -31,7 +31,7 @@ export default function OnboardingPage() {
         backgroundImage: "url('/assets/images/background.png')"
       }}
     >
-      <img src="/onboarding.gif" className="mx-auto mt-[197px] h-[200px] w-[200px]" />
+      <img src="/onboarding.gif" alt="" className="mx-auto mt-[197px] h-[200px] w-[200px]" />
       <AnimatePresence mode="wait">
         {step === "introduceCharacter" && (
           <SlideWithButton
@@ -105,7 +105,7 @@ export default function OnboardingPage() {
                   className="mb-gap-xl flex w-full justify-center rounded-[16px] bg-[#FEE500] p-[17px] text-[#262200]"
                   onClick={() => signIn("kakao", { callbackUrl: `/${locale}/auth/sign-in` })}
                 >
-                  <img src={"/signIn-logo-kakao.png"} className="mr-[8px] w-[20px]" />
+                  <img src="/signIn-logo-kakao.png" alt="" className="mr-[8px] w-[20px]" />
                   {tLogin("oauthTitle", { serviceName: "Kakao" })}
                 </button>
                 {/* 비회원은 오늘 질문만 볼 수 있다 (답장은 로그인 필요) */}
