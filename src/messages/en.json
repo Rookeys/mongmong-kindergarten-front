@@ -74,7 +74,8 @@
     "costInsufficientDescription": "Watch an ad to collect dream pieces?",
     "costLater": "Later",
     "costUse": "Use",
-    "costWatchAd": "Watch ad"
+    "costWatchAd": "Watch ad",
+    "characterReply": "See {name}'s reply"
   },
   "mood": {
     "good": "Good",
@@ -275,5 +276,11 @@
     "newCharacter": "Congratulations to {graduated}!\nYou met a new friend, {name}.",
     "viewCard": "View graduation card",
     "goHome": "Meet your new friend"
+  },
+  "aiReply": {
+    "title": "{name}'s reply",
+    "myLetter": "Your letter",
+    "empty": "No reply has arrived yet.\n{name} is reading your letter with care.",
+    "from": "From. {name}"
   }
 }

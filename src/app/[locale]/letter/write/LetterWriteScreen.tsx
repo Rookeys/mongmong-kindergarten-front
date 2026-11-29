@@ -111,6 +111,17 @@ export default function LetterWriteScreen({ date }: { date?: string }) {
         />
       </Link>
 
+      {writtenLetter && (
+        <Link href={`/letter/${writtenLetter.id}/ai-replies`} className="block">
+          <ListRow
+            padding="l"
+            leadingAsset={<CharacterFace />}
+            title={t("characterReply", { name: character.characterType.name })}
+            trailingAccessory={<span aria-hidden>›</span>}
+          />
+        </Link>
+      )}
+
       <PreviousLetters letters={previousLetters} />
 
       {!writtenLetter && answer.trim() && (

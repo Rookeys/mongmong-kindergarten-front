@@ -74,7 +74,8 @@
     "costInsufficientDescription": "広告を見て夢のかけらを集めますか？",
     "costLater": "あとで",
     "costUse": "使う",
-    "costWatchAd": "広告を見る"
+    "costWatchAd": "広告を見る",
+    "characterReply": "{name}の返事を見る"
   },
   "mood": {
     "good": "いい気分",
@@ -275,5 +276,11 @@
     "newCharacter": "{graduated}、卒業おめでとう！\n新しい友だち{name}に出会いました。",
     "viewCard": "卒業カードを見る",
     "goHome": "新しい友だちに会いに行く"
+  },
+  "aiReply": {
+    "title": "{name}の返事",
+    "myLetter": "あなたが送った手紙",
+    "empty": "まだ返事は届いていません。\n{name}が手紙を大切に読んでいます。",
+    "from": "From. {name}"
   }
 }
