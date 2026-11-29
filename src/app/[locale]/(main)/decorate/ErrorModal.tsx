@@ -10,7 +10,7 @@ export default function ErrorModal({ message, onClose }: { message?: string; onC
       onOpenChange={(nextOpen) => !nextOpen && onClose()}
       title={message}
       buttons={
-        <Button size="l" color="brand" variant="fill" isFullWidth onClick={onClose}>
+        <Button size="l" color="brand" variant="fill" onClick={onClose}>
           {t("close")}
         </Button>
       }

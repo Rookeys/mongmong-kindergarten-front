@@ -57,17 +57,10 @@ export default function AccountActions() {
         description={t("withdrawDescription")}
         buttons={
           <>
-            <Button size="l" color="brand" variant="weak" isFullWidth onClick={() => setIsWithdrawModalOpen(false)}>
+            <Button size="l" color="neutral" variant="weak" onClick={() => setIsWithdrawModalOpen(false)}>
               {t("cancel")}
             </Button>
-            <Button
-              size="l"
-              color="brand"
-              variant="fill"
-              isFullWidth
-              disabled={withdraw.isPending}
-              onClick={handleWithdraw}
-            >
+            <Button size="l" color="brand" variant="fill" disabled={withdraw.isPending} onClick={handleWithdraw}>
               {t("withdrawConfirm")}
             </Button>
           </>

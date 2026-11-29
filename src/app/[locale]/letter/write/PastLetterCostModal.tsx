@@ -27,16 +27,16 @@ export default function PastLetterCostModal({ open, hasEnoughReward, onClose, on
       description={hasEnoughReward ? t("costDescription", values) : t("costInsufficientDescription")}
       buttons={
         <>
-          <Button size="l" color="brand" variant="weak" isFullWidth onClick={onClose}>
+          <Button size="l" color="neutral" variant="weak" onClick={onClose}>
             {t("costLater")}
           </Button>
           {hasEnoughReward ? (
-            <Button size="l" color="brand" variant="fill" isFullWidth onClick={onConfirm}>
+            <Button size="l" color="brand" variant="fill" onClick={onConfirm}>
               {t("costUse")}
             </Button>
           ) : (
             // TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (docs/designer-request.md)
-            <Button size="l" color="brand" variant="fill" isFullWidth onClick={() => alert(tCommon("adNotReady"))}>
+            <Button size="l" color="brand" variant="fill" onClick={() => alert(tCommon("adNotReady"))}>
               {t("costWatchAd")}
             </Button>
           )}
