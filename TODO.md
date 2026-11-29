@@ -18,7 +18,7 @@
 순서대로 하면 된다.
 
 - [ ] **PR 머지**: 백엔드 `feat/production-ready` → `dev`, 프론트 #5 → `dev`, 프론트 `feat/production-ready` → `dev`. 같은 때에 머지한다(API가 같이 바뀜)
-- [ ] **임시 강아지 사진 교체** (`public/assets/images/character-face.png`): 출처를 알 수 없어 공개 전에 바꿔야 한다
+- [ ] **임시 그림의 출처 확인**: 홈 방 배경, 별, 하트 등 Figma에서 가져온 그림과 글꼴 MonaS12를 공개 앱에 써도 되는지
 - [ ] **도메인 정하기**: 서비스용, API용 (예: `mongmong.도메인`, `api.mongmong.도메인`)
 - [ ] **카카오 개발자 콘솔**: 앱 ID(숫자) 확인, 운영 Redirect URI 추가, 카카오 로그인 활성화와 동의 항목(이메일 선택) 확인
 - [ ] **온프레미스 서버**: Docker 설치, HTTPS 리버스 프록시, `deploy/.env` 채우고 실행 (백엔드 `docs/deploy.md`)
