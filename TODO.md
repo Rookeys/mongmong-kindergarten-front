@@ -23,8 +23,7 @@
 
 ## 1. 배포까지 내가 할 일
 
-- [ ] **PR 머지**: 백엔드 `feat/pre-launch` → `dev`, 프론트 `feat/pre-launch` → `dev`
-- [ ] **디자인시스템 릴리스**: `feature/modal-figma-match-kojaem`, `feature/mona-font-kojaem` → `dev` → `main` → Version Packages PR
+- [ ] **PR 머지**: 프론트 `feat/pre-launch` → `dev`
 - [ ] **도메인 정하기**: 서비스용, API용 (예: `mongmong.도메인`, `api.mongmong.도메인`)
 - [ ] **카카오 개발자 콘솔**: 운영 Redirect URI 추가, 카카오 로그인 활성화와 동의 항목(이메일 선택) 확인
 - [ ] **온프레미스 서버**: Docker 설치, HTTPS 리버스 프록시, `deploy/.env` 채우고 실행, 질문 넣기 (백엔드 `docs/deploy.md`)
@@ -45,7 +44,6 @@
 - [ ] 안드로이드 앱: 서비스 도메인이 정해지면 시작. 처음에는 TWA(배포된 웹을 앱으로 감싸기), AdMob을 붙일 때 Capacitor로 바꾼다. 같은 패키지 이름·서명 키를 쓴다
 - [ ] 디자인 반영: `docs/designer-request.md`
 - [ ] AdMob과 광고 보상 서버 검증(SSV): 계정이 생기면. 끝나면 `POST /rewards/ad-view` 차단을 푼다
-- [ ] 디자인시스템 새 버전(모달 글자색, MonaS12 글꼴)이 배포되면: 프론트 `fix/modal-buttons` 브랜치에 버전을 올려 PR. 버튼 색이 새 버전에서만 보이므로 먼저 머지하지 않는다
 
 ## 3. 출시 후
 
