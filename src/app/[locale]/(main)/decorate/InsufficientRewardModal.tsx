@@ -19,11 +19,11 @@ export default function InsufficientRewardModal({ open, missingCount, onClose }:
       description={t("insufficientDescription", { count: missingCount })}
       buttons={
         <>
-          <Button size="l" color="brand" variant="weak" isFullWidth onClick={onClose}>
+          <Button size="l" color="neutral" variant="weak" onClick={onClose}>
             {t("later")}
           </Button>
           {/* TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (docs/designer-request.md) */}
-          <Button size="l" color="brand" variant="fill" isFullWidth onClick={() => alert(tCommon("adNotReady"))}>
+          <Button size="l" color="brand" variant="fill" onClick={() => alert(tCommon("adNotReady"))}>
             {t("watchAd")}
           </Button>
         </>

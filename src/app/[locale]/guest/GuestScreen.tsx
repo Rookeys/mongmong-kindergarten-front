@@ -48,14 +48,13 @@ export default function GuestScreen() {
         description={t("loginDescription")}
         buttons={
           <>
-            <Button size="l" color="brand" variant="weak" isFullWidth onClick={() => setIsLoginModalOpen(false)}>
+            <Button size="l" color="neutral" variant="weak" onClick={() => setIsLoginModalOpen(false)}>
               {t("later")}
             </Button>
             <Button
               size="l"
               color="brand"
               variant="fill"
-              isFullWidth
               onClick={() => signIn("kakao", { callbackUrl: `/${locale}/auth/sign-in` })}
             >
               {t("login")}
