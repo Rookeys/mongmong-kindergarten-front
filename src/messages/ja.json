@@ -29,7 +29,8 @@
     "confirmButton": "ありがとう！",
     "bridge": "{name}さんのために\n一生懸命お手紙を書いています..",
     "inviteCodeLabel": "友だち招待コード（任意）",
-    "inviteCodePlaceholder": "招待コードがあれば入力してください"
+    "inviteCodePlaceholder": "招待コードがあれば入力してください",
+    "agreement": "(必須) 14歳以上であり、<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意します。"
   },
   "tab": {
     "home": "ホーム",
@@ -43,7 +44,11 @@
     "openLetter": "{name}の手紙を見る",
     "arrivalTitle": "手紙が届きました\n開いてみますか？",
     "arrivalOpen": "開く",
-    "arrivalLater": "あとで"
+    "arrivalLater": "あとで",
+    "graduate": "{name}を卒業させる",
+    "notices": "お知らせ",
+    "questions": "質問リスト",
+    "settings": "設定"
   },
   "letter": {
     "title": "{name}の手紙",
@@ -204,12 +209,12 @@
     "setLetterIsPrivateSns": "SNS紹介に同意",
     "setLetterIsPrivateSnsDescription": "送った手紙がInstagramのフィードで紹介されることがあります。",
     "pushEnabled": "プッシュ通知",
-    "pushEnabledDescription": "手紙が届いたらお知らせします。",
+    "pushEnabledDescription": "通知機能を準備しています。",
     "language": "言語",
     "logout": "ログアウト",
     "withdraw": "退会する",
     "withdrawTitle": "本当に退会しますか？",
-    "withdrawDescription": "退会すると手紙とキャラクターの記録が消えます。同じアカウントで再登録すると新しいアカウントとして始まります。",
+    "withdrawDescription": "退会すると手紙やキャラクターなどすべての記録がすぐに削除され、元に戻せません。",
     "withdrawConfirm": "退会する",
     "cancel": "キャンセル"
   },
@@ -217,10 +222,12 @@
     "errorTitle": "画面を読み込めませんでした",
     "retry": "もう一度",
     "pickDate": "日付を選んでください",
-    "adNotReady": "広告はまだ準備中です。(AdMob連携が必要)",
+    "adNotReady": "広告はまだ準備中です。",
     "confirm": "確認",
     "comingSoon": "この機能はまだ準備中です。",
-    "restDay": "2月29日はお休みの日です。"
+    "restDay": "2月29日はお休みの日です。",
+    "notFoundTitle": "ページが見つかりません",
+    "goHome": "ホームへ"
   },
   "questions": {
     "title": "質問リスト",
@@ -248,5 +255,25 @@
     "loginDescription": "カカオで始めると今日の返事から記録できます。",
     "later": "あとで",
     "login": "ログイン"
+  },
+  "legal": {
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "contact": "お問い合わせ"
+  },
+  "install": {
+    "title": "アプリとしてインストール",
+    "guideTitle": "ホーム画面に追加してください",
+    "guide": "iPhone：Safariの共有ボタンから「ホーム画面に追加」を選びます。\nAndroid：Chromeのメニューから「ホーム画面に追加」を選びます。",
+    "close": "確認しました"
+  },
+  "graduation": {
+    "title": "卒業",
+    "ready": "{name}と一緒に過ごして1年になりました！\n卒業の時間です。",
+    "notReady": "まだ卒業の時期ではありません。",
+    "graduate": "卒業する",
+    "newCharacter": "{graduated}、卒業おめでとう！\n新しい友だち{name}に出会いました。",
+    "viewCard": "卒業カードを見る",
+    "goHome": "新しい友だちに会いに行く"
   }
 }

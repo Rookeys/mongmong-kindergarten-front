@@ -8,14 +8,16 @@ import { LocaleType, type UpdateUserSettingRequestDto } from "@/apis/generated/m
 import { getErrorMessage } from "@/apis/instance"
 import BackTopNavigation from "@/components/BackTopNavigation"
 import LoadingScreen from "@/components/LoadingScreen"
-import { usePathname, useRouter } from "@/i18n/navigation"
+import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import AccountActions from "./AccountActions"
+import InstallGuide from "./InstallGuide"
 import SettingToggleRow from "./SettingToggleRow"
 
 const LOCALE_LABELS: Record<LocaleType, string> = { ko: "한국어", en: "English", ja: "日本語" }
 
 export default function SettingsScreen() {
   const t = useTranslations("settings")
+  const tLegal = useTranslations("legal")
   const router = useRouter()
   const pathname = usePathname()
   const queryClient = useQueryClient()
@@ -83,6 +85,13 @@ export default function SettingsScreen() {
           </div>
         }
       />
+      <InstallGuide />
+      <Link href="/terms" className="block">
+        <ListRow padding="l" title={tLegal("terms")} trailingAccessory={<span aria-hidden>›</span>} />
+      </Link>
+      <Link href="/privacy" className="block">
+        <ListRow padding="l" title={tLegal("privacy")} trailingAccessory={<span aria-hidden>›</span>} />
+      </Link>
       {updateSetting.error && (
         <p className="text-caption-lg text-text-danger px-[20px]">{getErrorMessage(updateSetting.error)}</p>
       )}

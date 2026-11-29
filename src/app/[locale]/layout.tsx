@@ -1,17 +1,30 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, getLocale } from "next-intl/server"
 import { getServerSession } from "next-auth"
 import { readOnlyAuthOptions } from "@/auth"
+import { SITE_URL } from "@/constants/service"
 import { ModalRoot } from "@/components/modal/ModalRoot"
 import NextAuthSessionProvider from "@/lib/providers/NextAuthSessionProvider"
 import ReactQueryProvider from "@/lib/providers/ReactQueryProvider"
 import "@/app/globals.css"
 import "@kojaem/mongmong/styles.css"
 
+const TITLE = "몽몽유치원"
+const DESCRIPTION = "하루 한 질문에 답하며 캐릭터를 키우는 편지 일지"
+
 export const metadata: Metadata = {
-  title: "몽몽유치원",
-  description: "하루 한 질문에 답하며 캐릭터를 키우는 편지 일지"
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, siteName: TITLE, images: ["/icons/icon-512.png"] },
+  // iPhone에서 홈 화면에 추가하면 주소창 없이 열린다
+  appleWebApp: { capable: true, title: TITLE, statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" }
+}
+
+export const viewport: Viewport = {
+  themeColor: "#150f62"
 }
 
 export default async function LocaleLayout({ children }: Readonly<{ children: React.ReactNode }>) {

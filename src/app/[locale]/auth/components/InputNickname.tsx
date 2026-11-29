@@ -5,9 +5,10 @@ import { useSession } from "next-auth/react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { motion } from "motion/react"
-import { Button, TextField } from "@kojaem/mongmong"
+import { Button, Checkbox, TextField } from "@kojaem/mongmong"
 import { useAuthUpdateMe } from "@/apis/generated/auth/auth"
 import { getErrorCode, getErrorMessage } from "@/apis/instance"
+import { Link } from "@/i18n/navigation"
 import { nicknameSchema, type NicknameFormValues } from "@/validations/nicknameSchema"
 
 /** 회원가입: 이름(닉네임)과 친구 초대 코드 입력. 저장되면 onComplete */
@@ -23,12 +24,12 @@ export default function InputNickname({ onComplete }: { onComplete: () => void }
   } = useForm<NicknameFormValues>({
     resolver: zodResolver(nicknameSchema(t)),
     mode: "onChange",
-    defaultValues: { nickname: "", friendInviteCode: "" }
+    defaultValues: { nickname: "", friendInviteCode: "", agreedToTerms: false }
   })
 
-  const onSubmit = ({ nickname, friendInviteCode }: NicknameFormValues) => {
+  const onSubmit = ({ nickname, friendInviteCode, agreedToTerms }: NicknameFormValues) => {
     updateMe.mutate(
-      { data: { nickname, friendInviteCode: friendInviteCode || undefined } },
+      { data: { nickname, friendInviteCode: friendInviteCode || undefined, agreedToTerms } },
       {
         onSuccess: async () => {
           await updateSession({ nickname })
@@ -61,7 +62,7 @@ export default function InputNickname({ onComplete }: { onComplete: () => void }
           error={Boolean(errors.nickname)}
           helperText={errors.nickname?.message}
         />
-        {/* TODO: Figma에 없는 임시 입력칸 (TODO.md). 친구가 첫 일지를 쓰면 초대한 사람과 나 모두 꿈조각을 받는다 */}
+        {/* TODO: Figma에 없는 임시 입력칸 (docs/designer-request.md). 친구가 첫 일지를 쓰면 초대한 사람과 나 모두 꿈조각을 받는다 */}
         <TextField
           {...register("friendInviteCode")}
           label={t("inviteCodeLabel")}
@@ -69,6 +70,24 @@ export default function InputNickname({ onComplete }: { onComplete: () => void }
           error={Boolean(errors.friendInviteCode)}
           helperText={errors.friendInviteCode?.message}
         />
+        {/* TODO: Figma에 없는 임시 동의 영역 (docs/designer-request.md) */}
+        <label className="text-body-md text-text-primary flex items-start gap-[8px] text-left">
+          <Checkbox size="s" {...register("agreedToTerms")} />
+          <span>
+            {t.rich("agreement", {
+              terms: (chunks) => (
+                <Link href="/terms" target="_blank" className="underline">
+                  {chunks}
+                </Link>
+              ),
+              privacy: (chunks) => (
+                <Link href="/privacy" target="_blank" className="underline">
+                  {chunks}
+                </Link>
+              )
+            })}
+          </span>
+        </label>
       </div>
       <div className="text-subtitle-lg absolute bottom-0 left-0 w-full py-[20px]">
         <Button

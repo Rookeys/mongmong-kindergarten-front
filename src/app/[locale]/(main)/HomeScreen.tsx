@@ -45,17 +45,17 @@ export default function HomeScreen() {
             <HeaderStat value={me.rewardCount} />
           </Link>
         </div>
-        {/* TODO: 오른쪽 아이콘 3개는 Figma에서 용도 미정 (임시 하트 아이콘). 정해지면 각 화면으로 연결 */}
+        {/* TODO: Figma에 오른쪽 아이콘 3개의 용도가 없어 임시로 연결했다 (docs/designer-request.md) */}
         <div className="flex items-center gap-[20px]">
-          <button type="button" onClick={() => alert(tCommon("comingSoon"))}>
+          <Link href="/office/notices" aria-label={t("notices")}>
             <HeaderIcon />
-          </button>
-          <button type="button" onClick={() => alert(tCommon("comingSoon"))}>
+          </Link>
+          <Link href="/questions" aria-label={t("questions")}>
             <HeaderIcon />
-          </button>
-          <button type="button" onClick={() => alert(tCommon("comingSoon"))}>
+          </Link>
+          <Link href="/office/settings" aria-label={t("settings")}>
             <HeaderIcon />
-          </button>
+          </Link>
         </div>
       </header>
 
@@ -69,7 +69,12 @@ export default function HomeScreen() {
         <CharacterImage src={character.characterType.imageUrl} alt={characterName} size={100} />
       </section>
 
-      <section className="px-[20px] pb-[12px]">
+      <section className="flex flex-col gap-[12px] px-[20px] pb-[12px]">
+        {character.canGraduate && (
+          <Button asChild size="xl" color="brand" variant="fill" isFullWidth>
+            <Link href="/graduation">{t("graduate", { name: characterName })}</Link>
+          </Button>
+        )}
         {!question ? (
           <div className="bg-fill-glass-weak border-border-brand-weak rounded-card-l border px-[20px] py-[16px] backdrop-blur-[15px]">
             <p className="text-body-md text-text-inverse-primary">{tCommon("restDay")}</p>

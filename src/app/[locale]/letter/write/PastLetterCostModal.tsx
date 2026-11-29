@@ -35,7 +35,7 @@ export default function PastLetterCostModal({ open, hasEnoughReward, onClose, on
               {t("costUse")}
             </Button>
           ) : (
-            // TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (TODO.md)
+            // TODO: AdMob 보상형 광고 연결 전까지 임시 알림 (docs/designer-request.md)
             <Button size="l" color="brand" variant="fill" isFullWidth onClick={() => alert(tCommon("adNotReady"))}>
               {t("costWatchAd")}
             </Button>

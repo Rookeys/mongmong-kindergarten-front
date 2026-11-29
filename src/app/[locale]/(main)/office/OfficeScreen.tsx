@@ -5,6 +5,7 @@ import { Button, ListRow } from "@kojaem/mongmong"
 import { useAuthGetMe } from "@/apis/generated/auth/auth"
 import CharacterFace from "@/components/CharacterFace"
 import LoadingScreen from "@/components/LoadingScreen"
+import { CONTACT_EMAIL } from "@/constants/service"
 import { Link } from "@/i18n/navigation"
 import { toKstDate } from "@/utils/date"
 
@@ -14,9 +15,9 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000
 const MENUS = [
   { key: "album", href: "/office/album" },
   { key: "notices", href: "/office/notices" },
-  // TODO: 자주 묻는 질문·의견 보내기·스토어 리뷰·만든 사람들은 화면·연결 주소가 정해지면 연결 (TODO.md)
+  // TODO: 자주 묻는 질문·스토어 리뷰·만든 사람들은 화면·연결 주소가 정해지면 연결 (docs/designer-request.md)
   { key: "faq", href: undefined },
-  { key: "feedback", href: undefined },
+  { key: "feedback", href: CONTACT_EMAIL && `mailto:${CONTACT_EMAIL}` },
   { key: "storeReview", href: undefined },
   { key: "makers", href: undefined },
   { key: "settings", href: "/office/settings" }
@@ -55,6 +56,14 @@ export default function OfficeScreen() {
       />
       {MENUS.map((menu) => {
         const row = <ListRow padding="l" title={t(menu.key)} trailingAccessory={<span aria-hidden>›</span>} />
+        // next-intl Link는 mailto 앞에 언어 경로를 붙이므로 앱 안의 경로에만 쓴다
+        if (menu.href?.startsWith("mailto:")) {
+          return (
+            <a key={menu.key} href={menu.href} className="block">
+              {row}
+            </a>
+          )
+        }
         return menu.href ? (
           <Link key={menu.key} href={menu.href} className="block">
             {row}

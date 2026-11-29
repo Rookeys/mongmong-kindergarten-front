@@ -17,7 +17,7 @@ interface Props {
 
 /**
  * 상단의 "2026년 5월 5일 ˅". 누르면 시트에서 날짜를 바꾼다. 미래 날짜를 고르면 오늘로 맞춘다.
- * TODO: Figma에 날짜 선택 UI가 없어 임시 구현 (TODO.md). 디자인시스템 달력은 어두운 화면용이라
+ * TODO: Figma에 날짜 선택 UI가 없어 임시 구현 (docs/designer-request.md). 디자인시스템 달력은 어두운 화면용이라
  * 밝은 바텀시트 안에서는 휠을 쓴다 (일지 "달 선택"과 같은 방식).
  */
 export default function DateChangeTitle({ date, path }: Props) {
