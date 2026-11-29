@@ -5,13 +5,14 @@ import { useTranslations } from "next-intl"
 import { signOut } from "next-auth/react"
 import { Button, Modal } from "@kojaem/mongmong"
 import { useAuthWithdraw } from "@/apis/generated/auth/auth"
-import { getErrorMessage } from "@/apis/instance"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 
 const SIGN_IN_PATH = "/auth/sign-in"
 
 /** 로그아웃·탈퇴 */
 export default function AccountActions() {
   const t = useTranslations("settings")
+  const getErrorMessage = useErrorMessage()
   const withdraw = useAuthWithdraw()
   const [isWithdrawModalOpen, setIsWithdrawModalOpen] = useState(false)
   const [isLoggingOut, setIsLoggingOut] = useState(false)

@@ -7,13 +7,15 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { motion } from "motion/react"
 import { Button, Checkbox, TextField } from "@kojaem/mongmong"
 import { useAuthUpdateMe } from "@/apis/generated/auth/auth"
-import { getErrorCode, getErrorMessage } from "@/apis/instance"
+import { getErrorCode } from "@/apis/instance"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { Link } from "@/i18n/navigation"
 import { nicknameSchema, type NicknameFormValues } from "@/validations/nicknameSchema"
 
 /** 회원가입: 이름(닉네임)과 친구 초대 코드 입력. 저장되면 onComplete */
 export default function InputNickname({ onComplete }: { onComplete: () => void }) {
   const t = useTranslations("sign-up")
+  const getErrorMessage = useErrorMessage()
   const { update: updateSession } = useSession()
   const updateMe = useAuthUpdateMe()
   const {

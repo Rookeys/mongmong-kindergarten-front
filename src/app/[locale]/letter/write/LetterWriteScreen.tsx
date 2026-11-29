@@ -11,12 +11,12 @@ import { getCharacterFindMineQueryKey, useCharacterFindMine } from "@/apis/gener
 import { getLetterFindCalendarQueryKey, useLetterCreate, useLetterFindAll } from "@/apis/generated/letters/letters"
 import type { CreateLetterResponseDto, LocaleType } from "@/apis/generated/model"
 import { getQuestionFindDailyQueryKey, useQuestionFindDaily } from "@/apis/generated/questions/questions"
-import { getErrorMessage } from "@/apis/instance"
 import BackTopNavigation from "@/components/BackTopNavigation"
 import CharacterFace from "@/components/CharacterFace"
 import DateChangeTitle from "@/components/DateChangeTitle"
 import LoadingScreen from "@/components/LoadingScreen"
 import RestDayScreen from "@/components/RestDayScreen"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { Link } from "@/i18n/navigation"
 import { isRestDay, toKstDate } from "@/utils/date"
 import { letterSchema, MAX_ANSWER_LENGTH, type LetterFormValues } from "@/validations/letterSchema"
@@ -30,6 +30,7 @@ type Dialog = "cost" | "mood"
 
 export default function LetterWriteScreen({ date }: { date?: string }) {
   const t = useTranslations("letterWrite")
+  const getErrorMessage = useErrorMessage()
   const locale = useLocale() as LocaleType
   const queryClient = useQueryClient()
 

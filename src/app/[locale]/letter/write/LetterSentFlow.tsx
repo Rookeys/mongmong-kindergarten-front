@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl"
 import { BottomSheet, Button, Toast } from "@kojaem/mongmong"
 import { useLetterUpdate } from "@/apis/generated/letters/letters"
 import type { CreateLetterResponseDto, GetCharacterResponseDto } from "@/apis/generated/model"
-import { getErrorMessage } from "@/apis/instance"
 import CharacterImage from "@/components/CharacterImage"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { useToast } from "@/hooks/useToast"
 import { Link } from "@/i18n/navigation"
 
@@ -23,6 +23,7 @@ interface Props {
 /** 답장을 보낸 뒤: 보냄 안내 → 공개 여부 (공개하면 SNS 소개 동의) → 받은 꿈조각 */
 export default function LetterSentFlow({ letter, character }: Props) {
   const t = useTranslations("letterSent")
+  const getErrorMessage = useErrorMessage()
   const [step, setStep] = useState<Step>("sent")
   const [isSnsSheetOpen, setIsSnsSheetOpen] = useState(false)
   const updateLetter = useLetterUpdate()
@@ -39,10 +40,11 @@ export default function LetterSentFlow({ letter, character }: Props) {
       { id: letter.id, data: { isPrivate: !isPublic, isPrivateSns: !allowSns } },
       {
         onSuccess: () => {
-          setIsSnsSheetOpen(false)
           showToast(isPublic ? t("savedPublic") : t("savedPrivate"))
           setStep("reward")
-        }
+        },
+        // 실패해도 시트를 닫아야 뒤에 있는 에러 문구가 보인다
+        onSettled: () => setIsSnsSheetOpen(false)
       }
     )
   }

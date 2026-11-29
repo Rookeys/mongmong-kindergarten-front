@@ -25,6 +25,7 @@ import type {
   AuthTokenResponseDto,
   DeleteUserResponseDto,
   ErrorResponseDto,
+  GetUserBlockResponseDto,
   GetUserResponseDto,
   GetUserSettingResponseDto,
   KakaoLoginRequestDto,
@@ -785,4 +786,191 @@ export const useAuthUpdateMySetting = <TError = ErrorType<ErrorResponseDto>, TCo
   TContext
 > => {
   return useMutation(getAuthUpdateMySettingMutationOptions(options), queryClient)
+}
+/**
+ * 휴게실이 익명이라 차단한 날짜만 내려준다.
+ * @summary 내가 차단한 목록 조회
+ */
+export const authGetMyBlocks = (options?: SecondParameter<typeof apiInstance>, signal?: AbortSignal) => {
+  return apiInstance<GetUserBlockResponseDto[]>({ url: `/api/v1/auth/me/blocks`, method: "GET", signal }, options)
+}
+
+export const getAuthGetMyBlocksQueryKey = () => {
+  return [`/api/v1/auth/me/blocks`] as const
+}
+
+export const getAuthGetMyBlocksQueryOptions = <
+  TData = Awaited<ReturnType<typeof authGetMyBlocks>>,
+  TError = ErrorType<ErrorResponseDto>
+>(options?: {
+  query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof authGetMyBlocks>>, TError, TData>>
+  request?: SecondParameter<typeof apiInstance>
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey = queryOptions?.queryKey ?? getAuthGetMyBlocksQueryKey()
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof authGetMyBlocks>>> = ({ signal }) =>
+    authGetMyBlocks(requestOptions, signal)
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof authGetMyBlocks>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AuthGetMyBlocksQueryResult = NonNullable<Awaited<ReturnType<typeof authGetMyBlocks>>>
+export type AuthGetMyBlocksQueryError = ErrorType<ErrorResponseDto>
+
+/**
+ * 휴게실이 익명이라 차단한 날짜만 내려준다.
+ * @summary 내가 차단한 목록 조회
+ */
+export function useAuthGetMyBlocks<
+  TData = Awaited<ReturnType<typeof authGetMyBlocks>>,
+  TError = ErrorType<ErrorResponseDto>
+>(
+  options: {
+    query: Partial<UseQueryOptions<Awaited<ReturnType<typeof authGetMyBlocks>>, TError, TData>> &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof authGetMyBlocks>>,
+          TError,
+          Awaited<ReturnType<typeof authGetMyBlocks>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 휴게실이 익명이라 차단한 날짜만 내려준다.
+ * @summary 내가 차단한 목록 조회
+ */
+export function useAuthGetMyBlocks<
+  TData = Awaited<ReturnType<typeof authGetMyBlocks>>,
+  TError = ErrorType<ErrorResponseDto>
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof authGetMyBlocks>>, TError, TData>> &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof authGetMyBlocks>>,
+          TError,
+          Awaited<ReturnType<typeof authGetMyBlocks>>
+        >,
+        "initialData"
+      >
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 휴게실이 익명이라 차단한 날짜만 내려준다.
+ * @summary 내가 차단한 목록 조회
+ */
+export function useAuthGetMyBlocks<
+  TData = Awaited<ReturnType<typeof authGetMyBlocks>>,
+  TError = ErrorType<ErrorResponseDto>
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof authGetMyBlocks>>, TError, TData>>
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 휴게실이 익명이라 차단한 날짜만 내려준다.
+ * @summary 내가 차단한 목록 조회
+ */
+export function useAuthGetMyBlocks<
+  TData = Awaited<ReturnType<typeof authGetMyBlocks>>,
+  TError = ErrorType<ErrorResponseDto>
+>(
+  options?: {
+    query?: Partial<UseQueryOptions<Awaited<ReturnType<typeof authGetMyBlocks>>, TError, TData>>
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+  const queryOptions = getAuthGetMyBlocksQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<TData, TError> & {
+    queryKey: DataTag<QueryKey, TData, TError>
+  }
+
+  return withQueryKey(query, queryOptions.queryKey)
+}
+
+/**
+ * @summary 차단 해제
+ */
+export const authRemoveMyBlock = (id: string, options?: SecondParameter<typeof apiInstance>, signal?: AbortSignal) => {
+  return apiInstance<void>({ url: `/api/v1/auth/me/blocks/${id}`, method: "DELETE", signal }, options)
+}
+
+export const getAuthRemoveMyBlockMutationKey = () => ["authRemoveMyBlock"] as const
+
+export const getAuthRemoveMyBlockMutationOptions = <
+  TError = ErrorType<ErrorResponseDto>,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof authRemoveMyBlock>>,
+    TError,
+    AuthRemoveMyBlockMutationVariables,
+    TContext
+  >
+  request?: SecondParameter<typeof apiInstance>
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof authRemoveMyBlock>>,
+  TError,
+  AuthRemoveMyBlockMutationVariables,
+  TContext
+> => {
+  const mutationKey = getAuthRemoveMyBlockMutationKey()
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined }
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof authRemoveMyBlock>>,
+    AuthRemoveMyBlockMutationVariables
+  > = (props) => {
+    const { id } = props ?? {}
+
+    return authRemoveMyBlock(id, requestOptions)
+  }
+
+  return { mutationFn, ...mutationOptions }
+}
+
+export type AuthRemoveMyBlockMutationResult = NonNullable<Awaited<ReturnType<typeof authRemoveMyBlock>>>
+
+export type AuthRemoveMyBlockMutationError = ErrorType<ErrorResponseDto>
+export type AuthRemoveMyBlockMutationVariables = { id: string }
+
+/** @summary 차단 해제 */
+export const useAuthRemoveMyBlock = <TError = ErrorType<ErrorResponseDto>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof authRemoveMyBlock>>,
+      TError,
+      AuthRemoveMyBlockMutationVariables,
+      TContext
+    >
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof authRemoveMyBlock>>,
+  TError,
+  AuthRemoveMyBlockMutationVariables,
+  TContext
+> => {
+  return useMutation(getAuthRemoveMyBlockMutationOptions(options), queryClient)
 }

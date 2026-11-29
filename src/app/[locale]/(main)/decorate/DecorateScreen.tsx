@@ -14,10 +14,10 @@ import {
 import { useCharacterFindMine } from "@/apis/generated/characters/characters"
 import { useItemFindAll } from "@/apis/generated/items/items"
 import { ItemType, type GetItemResponseDto } from "@/apis/generated/model"
-import { getErrorMessage } from "@/apis/instance"
 import CharacterImage from "@/components/CharacterImage"
 import ItemImage from "@/components/ItemImage"
 import LoadingScreen from "@/components/LoadingScreen"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { useToast } from "@/hooks/useToast"
 import ErrorModal from "./ErrorModal"
 import InsufficientRewardModal from "./InsufficientRewardModal"
@@ -25,6 +25,7 @@ import ItemPurchasePanel from "./ItemPurchasePanel"
 
 export default function DecorateScreen() {
   const t = useTranslations("decorate")
+  const getErrorMessage = useErrorMessage()
   const queryClient = useQueryClient()
   const { data: character } = useCharacterFindMine()
   const { data: me } = useAuthGetMe()

@@ -127,7 +127,10 @@
       "abuse": "暴言・嫌がらせ",
       "inappropriate": "不適切な内容",
       "other": "その他"
-    }
+    },
+    "block": "ブロック",
+    "blockTitle": "この返事を書いた人をブロックしますか？",
+    "blockDescription": "この人の返事が表示されなくなります。設定で解除できます。"
   },
   "decorate": {
     "tab": {
@@ -217,7 +220,8 @@
     "withdrawTitle": "本当に退会しますか？",
     "withdrawDescription": "退会すると手紙やキャラクターなどすべての記録がすぐに削除され、元に戻せません。",
     "withdrawConfirm": "退会する",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "blocks": "ブロック管理"
   },
   "common": {
     "errorTitle": "画面を読み込めませんでした",
@@ -282,5 +286,52 @@
     "myLetter": "あなたが送った手紙",
     "empty": "まだ返事は届いていません。\n{name}が手紙を大切に読んでいます。",
     "from": "From. {name}"
+  },
+  "blocks": {
+    "title": "ブロック管理",
+    "empty": "ブロックした人はいません",
+    "blockedAt": "{date}にブロック",
+    "anonymous": "匿名",
+    "unblock": "解除"
+  },
+  "error": {
+    "NETWORK": "通信状況を確認して、もう一度お試しください。",
+    "UNKNOWN": "問題が発生しました。しばらくしてからもう一度お試しください。",
+    "VALIDATION_FAILED": "入力内容をもう一度確認してください。",
+    "TOO_MANY_REQUESTS": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
+    "NOT_FOUND": "見つかりません。",
+    "DUPLICATE_RESOURCE": "すでに存在します。",
+    "RESOURCE_IN_USE": "使用中のため処理できません。",
+    "FORBIDDEN_ROLE": "アクセス権限がありません。",
+    "AUTH_ACCOUNT_INACTIVE": "利用停止中のアカウントです。",
+    "AUTH_LOGIN_REQUIRED": "もう一度ログインしてください。",
+    "USER_NOT_FOUND": "ユーザーが見つかりません。",
+    "NICKNAME_NOT_ALLOWED": "名前に使えない言葉が含まれています。",
+    "USER_BLOCK_NOT_FOUND": "すでに解除されたブロックです。",
+    "INVITE_CODE_INVALID": "使用できない招待コードです。",
+    "INVITE_ALREADY_REGISTERED": "すでに招待コードを登録しています。",
+    "INVITE_CODE_TOO_LATE": "招待コードは最初の返事を書く前にのみ登録できます。",
+    "QUESTION_SERIES_NOT_FOUND": "質問が見つかりません。",
+    "QUESTION_NOT_FOUND": "この日の質問が見つかりません。",
+    "QUESTION_CONTENT_NOT_FOUND": "質問の内容が見つかりません。",
+    "DATE_IN_FUTURE": "まだ来ていない日付です。",
+    "LETTER_NOT_FOUND": "返事が見つかりません。",
+    "LETTER_REPORT_OWN_LETTER": "自分の返事は通報できません。",
+    "LETTER_REPORT_NOT_FOUND": "通報が見つかりません。",
+    "LETTER_REPORT_ALREADY_EXISTS": "すでに通報した返事です。",
+    "LETTER_ALREADY_EXISTS": "この日にはすでに返事を書きました。",
+    "LETTER_EDIT_EXPIRED": "返事は書いた日にのみ編集できます。",
+    "LETTER_CONTENT_NOT_ALLOWED": "公開できない言葉が含まれています。「自分だけ」なら残せます。",
+    "LETTER_BLOCK_OWN_LETTER": "自分はブロックできません。",
+    "AI_REPLY_NOT_FOUND": "返事が見つかりません。",
+    "ITEM_NOT_FOUND": "アイテムが見つかりません。",
+    "ITEM_NOT_ON_SALE": "現在販売していないアイテムです。",
+    "CHARACTER_ITEM_ALREADY_OWNED": "すでに持っているアイテムです。",
+    "CHARACTER_ITEM_NOT_OWNED": "持っていないアイテムです。",
+    "REWARD_INSUFFICIENT": "夢のかけらが足りません。",
+    "CHARACTER_NOT_FOUND": "キャラクターが見つかりません。",
+    "CHARACTER_GRADUATION_NOT_READY": "まだ卒業できません。",
+    "ATTENDANCE_ALREADY_CHECKED": "今日はすでに出席しました。",
+    "NOTICE_NOT_FOUND": "お知らせが見つかりません。"
   }
 }
