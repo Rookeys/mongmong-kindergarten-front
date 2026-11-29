@@ -10,10 +10,10 @@ import {
   useRewardCheckAttendance,
   useRewardFindTodayAttendance
 } from "@/apis/generated/rewards/rewards"
-import { getErrorMessage } from "@/apis/instance"
 import BackTopNavigation from "@/components/BackTopNavigation"
 import CharacterFace from "@/components/CharacterFace"
 import LoadingScreen from "@/components/LoadingScreen"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { useToast } from "@/hooks/useToast"
 import { Link } from "@/i18n/navigation"
 import { AD_REWARD, ATTENDANCE_REWARD, INVITE_REWARD } from "./constants"
@@ -23,6 +23,7 @@ import RewardRow from "./RewardRow"
 export default function RewardsScreen() {
   const t = useTranslations("rewards")
   const tCommon = useTranslations("common")
+  const getErrorMessage = useErrorMessage()
   const queryClient = useQueryClient()
   const { data: me } = useAuthGetMe()
   const { data: attendance } = useRewardFindTodayAttendance()

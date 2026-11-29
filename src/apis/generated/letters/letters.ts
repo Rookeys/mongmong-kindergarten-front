@@ -967,3 +967,77 @@ export const useLetterAddReport = <TError = ErrorType<ErrorResponseDto>, TContex
 > => {
   return useMutation(getLetterAddReportMutationOptions(options), queryClient)
 }
+/**
+ * 그 사람의 일지가 휴게실에서 보이지 않는다. 이미 차단했어도 성공한다. 해제는 DELETE /auth/me/blocks/:id.
+ * @summary 일지를 쓴 사람 차단
+ */
+export const letterBlockAuthor = (id: string, options?: SecondParameter<typeof apiInstance>, signal?: AbortSignal) => {
+  return apiInstance<void>({ url: `/api/v1/letters/${id}/block`, method: "POST", signal }, options)
+}
+
+export const getLetterBlockAuthorMutationKey = () => ["letterBlockAuthor"] as const
+
+export const getLetterBlockAuthorMutationOptions = <
+  TError = ErrorType<ErrorResponseDto>,
+  TContext = unknown
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof letterBlockAuthor>>,
+    TError,
+    LetterBlockAuthorMutationVariables,
+    TContext
+  >
+  request?: SecondParameter<typeof apiInstance>
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof letterBlockAuthor>>,
+  TError,
+  LetterBlockAuthorMutationVariables,
+  TContext
+> => {
+  const mutationKey = getLetterBlockAuthorMutationKey()
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation && "mutationKey" in options.mutation && options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined }
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof letterBlockAuthor>>,
+    LetterBlockAuthorMutationVariables
+  > = (props) => {
+    const { id } = props ?? {}
+
+    return letterBlockAuthor(id, requestOptions)
+  }
+
+  return { mutationFn, ...mutationOptions }
+}
+
+export type LetterBlockAuthorMutationResult = NonNullable<Awaited<ReturnType<typeof letterBlockAuthor>>>
+
+export type LetterBlockAuthorMutationError = ErrorType<ErrorResponseDto>
+export type LetterBlockAuthorMutationVariables = { id: string }
+
+/**
+ * 그 사람의 일지가 휴게실에서 보이지 않는다. 이미 차단했어도 성공한다. 해제는 DELETE /auth/me/blocks/:id.
+ * @summary 일지를 쓴 사람 차단
+ */
+export const useLetterBlockAuthor = <TError = ErrorType<ErrorResponseDto>, TContext = unknown>(
+  options?: {
+    mutation?: UseMutationOptions<
+      Awaited<ReturnType<typeof letterBlockAuthor>>,
+      TError,
+      LetterBlockAuthorMutationVariables,
+      TContext
+    >
+    request?: SecondParameter<typeof apiInstance>
+  },
+  queryClient?: QueryClient
+): UseMutationResult<
+  Awaited<ReturnType<typeof letterBlockAuthor>>,
+  TError,
+  LetterBlockAuthorMutationVariables,
+  TContext
+> => {
+  return useMutation(getLetterBlockAuthorMutationOptions(options), queryClient)
+}

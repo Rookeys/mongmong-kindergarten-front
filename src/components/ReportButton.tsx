@@ -7,13 +7,14 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { BottomSheet, Button, Chip, Toast } from "@kojaem/mongmong"
 import { useLetterAddReport } from "@/apis/generated/letters/letters"
 import { LetterReportReasonType } from "@/apis/generated/model"
-import { getErrorMessage } from "@/apis/instance"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { useToast } from "@/hooks/useToast"
 import { reportSchema, type ReportFormValues } from "@/validations/reportSchema"
 
 /** 답장 신고. 사유는 선택 사항이다. (TODO: Figma에 신고 사유 화면이 없어 임시 구현) */
 export default function ReportButton({ letterId }: { letterId: string }) {
   const t = useTranslations("lounge")
+  const getErrorMessage = useErrorMessage()
   const [isOpen, setIsOpen] = useState(false)
   const addReport = useLetterAddReport()
   const { toastMessage, showToast } = useToast()

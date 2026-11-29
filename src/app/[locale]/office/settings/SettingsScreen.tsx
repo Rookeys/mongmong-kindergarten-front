@@ -3,11 +3,16 @@
 import { useTranslations } from "next-intl"
 import { useQueryClient } from "@tanstack/react-query"
 import { Chip, ListRow } from "@kojaem/mongmong"
-import { getAuthGetMySettingQueryKey, useAuthGetMySetting, useAuthUpdateMySetting } from "@/apis/generated/auth/auth"
-import { LocaleType, type UpdateUserSettingRequestDto } from "@/apis/generated/model"
-import { getErrorMessage } from "@/apis/instance"
+import {
+  getAuthGetMySettingQueryKey,
+  useAuthGetMe,
+  useAuthGetMySetting,
+  useAuthUpdateMySetting
+} from "@/apis/generated/auth/auth"
+import { LocaleType, UserRole, type UpdateUserSettingRequestDto } from "@/apis/generated/model"
 import BackTopNavigation from "@/components/BackTopNavigation"
 import LoadingScreen from "@/components/LoadingScreen"
+import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import AccountActions from "./AccountActions"
 import InstallGuide from "./InstallGuide"
@@ -18,9 +23,11 @@ const LOCALE_LABELS: Record<LocaleType, string> = { ko: "한국어", en: "Englis
 export default function SettingsScreen() {
   const t = useTranslations("settings")
   const tLegal = useTranslations("legal")
+  const getErrorMessage = useErrorMessage()
   const router = useRouter()
   const pathname = usePathname()
   const queryClient = useQueryClient()
+  const { data: me } = useAuthGetMe()
   const { data: setting } = useAuthGetMySetting()
   const updateSetting = useAuthUpdateMySetting()
 
@@ -85,6 +92,14 @@ export default function SettingsScreen() {
           </div>
         }
       />
+      <Link href="/office/settings/blocks" className="block">
+        <ListRow padding="l" title={t("blocks")} trailingAccessory={<span aria-hidden>›</span>} />
+      </Link>
+      {me?.role === UserRole.admin && (
+        <Link href="/admin" className="block">
+          <ListRow padding="l" title="관리자" trailingAccessory={<span aria-hidden>›</span>} />
+        </Link>
+      )}
       <InstallGuide />
       <Link href="/terms" className="block">
         <ListRow padding="l" title={tLegal("terms")} trailingAccessory={<span aria-hidden>›</span>} />

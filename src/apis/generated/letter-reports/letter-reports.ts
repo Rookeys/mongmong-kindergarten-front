@@ -23,7 +23,7 @@ import type {
 
 import type {
   ErrorResponseDto,
-  GetLetterReportResponseDto,
+  GetAdminLetterReportResponseDto,
   LetterReportFindAllParams,
   UpdateLetterReportRequestDto
 } from "../model"
@@ -57,7 +57,7 @@ export const letterReportFindAll = (
   options?: SecondParameter<typeof apiInstance>,
   signal?: AbortSignal
 ) => {
-  return apiInstance<GetLetterReportResponseDto[]>(
+  return apiInstance<GetAdminLetterReportResponseDto[]>(
     { url: `/api/v1/letter-reports`, method: "GET", params, signal },
     options
   )
@@ -189,7 +189,7 @@ export const letterReportUpdateStatus = (
   options?: SecondParameter<typeof apiInstance>,
   signal?: AbortSignal
 ) => {
-  return apiInstance<GetLetterReportResponseDto>(
+  return apiInstance<GetAdminLetterReportResponseDto>(
     {
       url: `/api/v1/letter-reports/${id}`,
       method: "PATCH",

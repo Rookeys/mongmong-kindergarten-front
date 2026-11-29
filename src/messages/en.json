@@ -127,7 +127,10 @@
       "abuse": "Abuse or harassment",
       "inappropriate": "Inappropriate",
       "other": "Other"
-    }
+    },
+    "block": "Block",
+    "blockTitle": "Block the person who wrote this?",
+    "blockDescription": "You won't see their replies anymore. You can unblock in Settings."
   },
   "decorate": {
     "tab": {
@@ -217,7 +220,8 @@
     "withdrawTitle": "Delete your account?",
     "withdrawDescription": "Your letters, character and all other records are deleted right away and cannot be restored.",
     "withdrawConfirm": "Delete",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "blocks": "Blocked people"
   },
   "common": {
     "errorTitle": "Couldn't load this screen",
@@ -282,5 +286,52 @@
     "myLetter": "Your letter",
     "empty": "No reply has arrived yet.\n{name} is reading your letter with care.",
     "from": "From. {name}"
+  },
+  "blocks": {
+    "title": "Blocked people",
+    "empty": "You haven't blocked anyone",
+    "blockedAt": "Blocked on {date}",
+    "anonymous": "Anonymous",
+    "unblock": "Unblock"
+  },
+  "error": {
+    "NETWORK": "Check your connection and try again.",
+    "UNKNOWN": "Something went wrong. Please try again later.",
+    "VALIDATION_FAILED": "Please check what you entered.",
+    "TOO_MANY_REQUESTS": "Too many requests. Please try again later.",
+    "NOT_FOUND": "Not found.",
+    "DUPLICATE_RESOURCE": "This already exists.",
+    "RESOURCE_IN_USE": "This is in use and can't be changed.",
+    "FORBIDDEN_ROLE": "You don't have permission.",
+    "AUTH_ACCOUNT_INACTIVE": "This account has been suspended.",
+    "AUTH_LOGIN_REQUIRED": "Please sign in again.",
+    "USER_NOT_FOUND": "User not found.",
+    "NICKNAME_NOT_ALLOWED": "This name contains words that aren't allowed.",
+    "USER_BLOCK_NOT_FOUND": "This block was already removed.",
+    "INVITE_CODE_INVALID": "This invite code is not valid.",
+    "INVITE_ALREADY_REGISTERED": "You've already used an invite code.",
+    "INVITE_CODE_TOO_LATE": "Invite codes can only be used before your first reply.",
+    "QUESTION_SERIES_NOT_FOUND": "Question not found.",
+    "QUESTION_NOT_FOUND": "There's no question for this date.",
+    "QUESTION_CONTENT_NOT_FOUND": "Question text not found.",
+    "DATE_IN_FUTURE": "That date is in the future.",
+    "LETTER_NOT_FOUND": "Reply not found.",
+    "LETTER_REPORT_OWN_LETTER": "You can't report your own reply.",
+    "LETTER_REPORT_NOT_FOUND": "Report not found.",
+    "LETTER_REPORT_ALREADY_EXISTS": "You've already reported this reply.",
+    "LETTER_ALREADY_EXISTS": "You've already replied for this date.",
+    "LETTER_EDIT_EXPIRED": "Replies can only be edited on the day they're written.",
+    "LETTER_CONTENT_NOT_ALLOWED": "This contains words that can't be made public. You can still save it as \"Only me\".",
+    "LETTER_BLOCK_OWN_LETTER": "You can't block yourself.",
+    "AI_REPLY_NOT_FOUND": "Reply not found.",
+    "ITEM_NOT_FOUND": "Item not found.",
+    "ITEM_NOT_ON_SALE": "This item is not on sale.",
+    "CHARACTER_ITEM_ALREADY_OWNED": "You already own this item.",
+    "CHARACTER_ITEM_NOT_OWNED": "You don't own this item.",
+    "REWARD_INSUFFICIENT": "You don't have enough dream pieces.",
+    "CHARACTER_NOT_FOUND": "Character not found.",
+    "CHARACTER_GRADUATION_NOT_READY": "It's not time to graduate yet.",
+    "ATTENDANCE_ALREADY_CHECKED": "You've already checked in today.",
+    "NOTICE_NOT_FOUND": "Notice not found."
   }
 }

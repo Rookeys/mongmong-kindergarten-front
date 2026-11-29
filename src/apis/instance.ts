@@ -71,15 +71,7 @@ export function apiInstance<T>(config: AxiosRequestConfig, options?: AxiosReques
 export type ErrorType<Error> = AxiosError<Error>
 export type BodyType<Body> = Body
 
-/** 백엔드 에러 코드(백엔드 docs/error-codes.md). 네트워크 오류 등 응답이 없으면 undefined */
+/** 백엔드 에러 코드(백엔드 src/common/error-code.ts). 네트워크 오류 등 응답이 없으면 undefined */
 export function getErrorCode(error: unknown) {
   return axios.isAxiosError<ErrorResponseDto>(error) ? error.response?.data?.code : undefined
-}
-
-/** 화면에 보여줄 에러 문구 (백엔드가 한국어 문구를 준다) */
-export function getErrorMessage(error: unknown) {
-  if (axios.isAxiosError<ErrorResponseDto>(error)) {
-    return error.response?.data?.message ?? error.message
-  }
-  return String(error)
 }

@@ -1,6 +1,7 @@
 import { useFormatter, useNow, useTranslations } from "next-intl"
 import { Asset } from "@kojaem/mongmong"
 import type { GetPublicLetterResponseDto } from "@/apis/generated/model"
+import BlockButton from "@/components/BlockButton"
 import ReportButton from "@/components/ReportButton"
 
 /** 휴게실의 다른 사람 답장 카드 */
@@ -24,7 +25,10 @@ export default function PublicLetterCard({ letter }: { letter: GetPublicLetterRe
             <p className="text-caption-md">{format.relativeTime(new Date(letter.createdDate), now)}</p>
           </div>
         </div>
-        <ReportButton letterId={letter.id} />
+        <div className="flex gap-[12px]">
+          <ReportButton letterId={letter.id} />
+          <BlockButton letterId={letter.id} />
+        </div>
       </div>
       <p className="text-body-md text-text-inverse-primary whitespace-pre-line">{letter.answer}</p>
     </article>
