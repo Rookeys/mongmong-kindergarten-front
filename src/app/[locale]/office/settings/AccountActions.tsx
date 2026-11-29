@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react"
 import { Button, Modal } from "@kojaem/mongmong"
 import { useAuthWithdraw } from "@/apis/generated/auth/auth"
 import { useErrorMessage } from "@/hooks/useErrorMessage"
+import { unsubscribePush } from "@/utils/push"
 
 const SIGN_IN_PATH = "/auth/sign-in"
 
@@ -19,6 +20,8 @@ export default function AccountActions() {
 
   const handleLogout = async () => {
     setIsLoggingOut(true)
+    // 로그아웃한 기기에 알림이 오지 않게 한다
+    await unsubscribePush()
     // Refresh Token 폐기는 서버 라우트에서 한다 (src/app/api/auth/logout/route.ts). 실패해도 로그아웃은 진행
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => {})
     await signOut({ callbackUrl: SIGN_IN_PATH })
@@ -26,7 +29,10 @@ export default function AccountActions() {
 
   const handleWithdraw = () => {
     withdraw.mutate(undefined, {
-      onSuccess: () => signOut({ callbackUrl: SIGN_IN_PATH })
+      onSuccess: async () => {
+        await unsubscribePush()
+        await signOut({ callbackUrl: SIGN_IN_PATH })
+      }
     })
   }
 
