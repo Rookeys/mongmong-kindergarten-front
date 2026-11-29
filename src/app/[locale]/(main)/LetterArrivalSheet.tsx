@@ -18,7 +18,9 @@ export default function LetterArrivalSheet() {
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
+    // localStorage는 브라우저에만 있어 화면이 뜬 다음 읽는다
     try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (localStorage.getItem(DISMISSED_STORAGE_KEY) !== toKstDate()) setIsOpen(true)
     } catch {}
   }, [])
