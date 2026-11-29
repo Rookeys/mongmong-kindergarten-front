@@ -6,7 +6,8 @@ Next.js(App Router) + next-auth(카카오 로그인) + next-intl(ko/en/ja) + 디
 
 ```bash
 cp .env.example .env   # 값 채우기 (NEXT_PUBLIC_API_ROOT=http://localhost:4000)
-pnpm install           # @kojaem/* 설치에 GitHub Packages 토큰이 든 .npmrc 필요
+cp .npmrc.example .npmrc   # @kojaem/* 설치용. 환경변수 GH_PACKAGES_TOKEN에 GitHub Packages 토큰 설정
+pnpm install
 pnpm dev
 ```
 
