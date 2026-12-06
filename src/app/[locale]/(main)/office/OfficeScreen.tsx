@@ -17,7 +17,7 @@ const MENUS = [
   { key: "notices", href: "/office/notices" },
   // TODO: 자주 묻는 질문·스토어 리뷰·만든 사람들은 화면·연결 주소가 정해지면 연결 (docs/designer-request.md)
   { key: "faq", href: undefined },
-  { key: "feedback", href: CONTACT_EMAIL && `mailto:${CONTACT_EMAIL}` },
+  { key: "feedback", href: `mailto:${CONTACT_EMAIL}` },
   { key: "storeReview", href: undefined },
   { key: "makers", href: undefined },
   { key: "settings", href: "/office/settings" }

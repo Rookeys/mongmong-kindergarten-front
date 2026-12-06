@@ -2,13 +2,12 @@
  * 이용약관·개인정보 처리방침. 한국어를 기준으로 하고 다른 언어에서도 같은 문서를 보여준다.
  * 내용을 바꾸면 LEGAL_EFFECTIVE_DATE를 새 시행일로 고치고 서비스 안에서 공지한다.
  */
+import { CONTACT_EMAIL } from "@/constants/service"
+
 export interface LegalSection {
   title: string
   paragraphs: string[]
 }
-
-/** 개인정보 보호책임자(운영자) 이메일 */
-export const OPERATOR_EMAIL = "woalswhwh@gmail.com"
 
 /** 공고일·시행일 */
 export const LEGAL_EFFECTIVE_DATE = "2026-12-06"
@@ -70,7 +69,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   },
   {
     title: "제9조 (준거법과 문의)",
-    paragraphs: ["1. 이 약관은 대한민국 법을 따릅니다.", `2. 문의: ${OPERATOR_EMAIL}`]
+    paragraphs: ["1. 이 약관은 대한민국 법을 따릅니다.", `2. 문의: ${CONTACT_EMAIL}`]
   },
   {
     title: "부칙",
@@ -159,7 +158,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     title: "제12조 (개인정보 보호책임자 및 문의처)",
-    paragraphs: ["개인정보 보호책임자: 서비스 운영자", `이메일: ${OPERATOR_EMAIL}`]
+    paragraphs: ["개인정보 보호책임자: 서비스 운영자", `이메일: ${CONTACT_EMAIL}`]
   },
   {
     title: "제13조 (방침의 변경)",
