@@ -35,13 +35,15 @@
 - [ ] **실제 카카오 계정으로 확인**: 가입 → 이름 → 홈 → 답장 → 로그아웃 → 다시 로그인 → 탈퇴 → 재가입. iPhone 홈 화면에 추가한 상태에서 로그인과 알림도 확인
 - [ ] **관리자 지정과 백업 복구 연습** 1회, 백업 파일을 다른 장비로도 복사
 
+- [ ] **안드로이드 앱 올리기**: 업로드 키 만들기 → `bundleRelease` → Play Console에 올리기 → 서명 키 지문을 Vercel `ANDROID_CERT_SHA256`에 넣기 (`android/README.md`)
+
 나중에 줄 것: 디자인 결과물, Play Console 개발자 계정, AdMob 계정.
 
 ## 2. Claude가 할 일
 
 모두 다른 것이 정해져야 시작할 수 있다.
 
-- [ ] 안드로이드 앱: 도메인이 정해지면 시작. 처음에는 TWA(배포된 웹을 앱으로 감싸기), AdMob을 붙일 때 Capacitor로 바꾼다. 같은 패키지 이름·서명 키를 쓴다
+- [x] 안드로이드 앱(TWA): `android/`. 패키지 `today.mongmong.app`. 나중에 AdMob을 붙일 때 Capacitor로 바꾸며 같은 패키지 이름·서명 키를 쓴다
 - [ ] 디자인 반영: `docs/designer-request.md`
 - [ ] AdMob과 광고 보상 서버 검증(SSV): 계정이 생기면. 끝나면 `POST /rewards/ad-view` 차단을 푼다
 

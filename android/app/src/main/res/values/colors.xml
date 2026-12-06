@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- src/app/manifest.ts의 theme_color와 같다 -->
+    <color name="theme">#150f62</color>
+</resources>

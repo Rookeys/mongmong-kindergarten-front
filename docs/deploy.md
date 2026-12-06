@@ -17,6 +17,7 @@
    | `NEXT_PUBLIC_CONTACT_EMAIL` | 문의 이메일 |
    | `AUTH_SECRET`, `NEXTAUTH_SECRET` | 같은 값, `openssl rand -hex 32` |
    | `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET` | 카카오 REST API 키와 Client Secret |
+   | `ANDROID_CERT_SHA256` | 안드로이드 앱 서명 키 SHA-256 지문(콤마로 구분). 앱을 올린 뒤에 넣는다 (`android/README.md`) |
 
 3. 카카오 개발자 콘솔에서 플랫폼 > Web 사이트 도메인에 `https://mongmong.today`를, 카카오 로그인 Redirect URI에 `https://mongmong.today/api/auth/callback/kakao`를 추가한다.
 4. 백엔드 `deploy/.env`의 `CORS_ORIGIN`이 `https://mongmong.today`인지 확인한다.
