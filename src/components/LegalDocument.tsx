@@ -1,11 +1,8 @@
-import { useTranslations } from "next-intl"
 import BackTopNavigation from "@/components/BackTopNavigation"
 import type { LegalSection } from "@/constants/legal"
-import { CONTACT_EMAIL } from "@/constants/service"
 
 /** 이용약관·개인정보 처리방침 화면 */
 export default function LegalDocument({ title, sections }: { title: string; sections: LegalSection[] }) {
-  const t = useTranslations("legal")
   return (
     <main className="bg-home-header flex min-h-dvh flex-col">
       <BackTopNavigation title={title} />
@@ -20,11 +17,6 @@ export default function LegalDocument({ title, sections }: { title: string; sect
             ))}
           </section>
         ))}
-        {CONTACT_EMAIL && (
-          <p className="text-body-md text-text-secondary">
-            {t("contact")}: {CONTACT_EMAIL}
-          </p>
-        )}
       </div>
     </main>
   )
