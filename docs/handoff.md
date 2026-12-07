@@ -93,3 +93,9 @@
 | 슬랙 보내기              | 이전 PC의 `~/.claude/skills/slack-send`, `~/.claude/skills/pr-url`, `~/.config/slack-send/`(봇 토큰, 권한 600)를 같은 경로로 옮긴다    |
 
 `next dev`를 처음 돌리면 프론트에 `AGENTS.md`가 생긴다. 커밋하지 않는다.
+
+## 새 PC 준비가 끝나면
+
+- 슬랙 DM에 비밀값이 든 zip(`몽몽유치원-로컬파일.zip`, `몽몽유치원-새PC.zip`)이 남아 있다. 사용자는 봇이 올린 파일을 지울 수 없다.
+- 봇 권한은 `files:write`, `im:write`뿐이라 파일 목록을 볼 수 없다. 사용자가 Slack 앱 "Claude Bot"에 `files:read`를 추가하고 다시 설치하면, `files.list`로 두 파일을 찾아 목록을 보여 주고 확인받은 뒤 `files.delete`로 지운다.
+- 원하면 비밀값을 새로 바꾼다: GitHub Packages 토큰, 카카오 Client Secret, `AUTH_SECRET`, 백엔드 `JWT_SECRET`. 운영 `production.env`는 서버를 처음 띄울 때 새로 만든다.
