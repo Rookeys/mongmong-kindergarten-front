@@ -49,7 +49,7 @@
 자세한 것은 `TODO.md` "정한 것"과 백엔드 `docs/policy.md`.
 
 - 출시: 웹 + PWA(iPhone) + 안드로이드 앱(TWA, `android/`, 패키지 `today.mongmong.app`). iOS 앱스토어는 하지 않는다.
-- 도메인: 프론트 `mongmong.today`(Vercel), API `api.mongmong.today`(온프레미스, Docker Compose). 2026-12-08 기준 DNS는 아직 설정되지 않았다.
+- 도메인: 프론트 `mongmong.today`(Cloudflare Workers), API `api.mongmong.today`(온프레미스, Docker Compose). 2026-12-12에 도메인을 샀고 DNS는 Cloudflare에서 관리한다.
 - 로그인은 카카오만(앱 ID 1387847). Google·Naver provider 코드는 지우지 않는다.
 - 만 14세 이상, 탈퇴하면 바로 모두 삭제.
 - 약관·개인정보 처리방침: 시행일 2026-12-06, 문의 이메일은 `src/constants/service.ts`의 `CONTACT_EMAIL` 하나.
@@ -62,8 +62,8 @@
 
 사용자가 하는 중:
 
-1. DNS 설정 (`mongmong.today` → Vercel, `api.mongmong.today` → 서버 공인 IP)
-2. 서버(백엔드 `docs/deploy.md`), 카카오 콘솔, Vercel 설정 (이 레포 `docs/deploy.md`)
+1. 도메인을 Cloudflare에 넣고 `api.mongmong.today` → 서버 공인 IP (DNS only)
+2. 서버(백엔드 `docs/deploy.md`), 카카오 콘솔, Cloudflare Workers 설정 (이 레포 `docs/deploy.md`)
 3. 준비되면 `dev` → `main` 링크 요청 (백엔드 먼저)
 4. 실제 기기 테스트 후 공개 출시. 안드로이드 앱은 `android/README.md` 순서로 올린다.
 

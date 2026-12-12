@@ -6,7 +6,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
   prettierRecommended,
-  { ignores: [".next/**", "next-env.d.ts", "src/apis/generated/**"] },
+  { ignores: [".next/**", ".open-next/**", ".wrangler/**", "next-env.d.ts", "src/apis/generated/**"] },
   {
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
