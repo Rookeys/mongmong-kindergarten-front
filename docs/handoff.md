@@ -21,7 +21,7 @@
 - 묻지 말고 작업 단위로 진행하고, 작업마다 기능 브랜치에 커밋하고 푸시한다. 애매한 것은 합리적으로 정하고 `TODO.md`에 적는다.
 - PR은 직접 만들지 않는다(`gh pr create` 금지). compare URL(`https://github.com/<owner>/<repo>/compare/<base>...<head>?quick_pull=1&title=...&body=...`)에 한국어 제목과 본문을 URL 인코딩해 넣어 링크로 준다. 사용자가 열어서 만들고 Merge commit으로 머지한다.
 - 링크에는 본문 전체를 넣는다. 줄이거나 `.md` 파일로 빼지 않는다.
-- PR 링크와 본문 파일은 슬랙으로 보낸다(아래 "슬랙 보내기").
+- PR 링크는 슬랙으로 링크만 보낸다(`~/.config/slack-send/send-text.sh`, 봇에 `chat:write` 필요). 본문 `.md` 파일은 보내지 않는다.
 - **`dev` → `main` 링크는 사용자가 요청할 때만 준다.** 백엔드를 먼저, 프론트를 다음에 머지한다.
 - 디자인시스템 commitlint: 제목을 대문자로 시작하는 단어로 시작하면 거부된다(예: "Figma ..."). 소문자로 시작한다.
 - 디자인시스템 배포: feature → `dev` → `main`, `main`에서 "Version Packages" PR을 머지하면 GitHub Packages에 올라간다. 배포가 끝난 뒤에 프론트에서 버전을 올린다.
