@@ -34,11 +34,15 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel
-.vercel
+# cloudflare
+.open-next
+.wrangler
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
 .npmrc
+
+# next dev가 만드는 파일
+AGENTS.md

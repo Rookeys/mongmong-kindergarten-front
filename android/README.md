@@ -37,5 +37,5 @@ keyPassword=입력한 비밀번호
 사이트가 앱을 허락해야 주소창 없이 열린다. 허락하지 않으면 앱 위에 주소창이 보인다.
 
 1. Play Console > 앱 > 테스트 및 출시 > 앱 무결성 > 앱 서명에서 **앱 서명 키**와 **업로드 키**의 SHA-256 지문을 복사한다.
-2. Vercel 환경변수 `ANDROID_CERT_SHA256`에 두 값을 콤마로 이어 넣고 다시 배포한다.
+2. Cloudflare Worker 실행 변수(Settings → Variables and Secrets) `ANDROID_CERT_SHA256`에 두 값을 콤마로 이어 넣는다. 다시 배포하지 않아도 바로 적용된다.
 3. `https://mongmong.today/.well-known/assetlinks.json`에 두 값이 보이는지 확인한다.
