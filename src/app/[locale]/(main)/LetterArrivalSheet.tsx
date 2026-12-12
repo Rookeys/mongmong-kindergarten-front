@@ -40,10 +40,10 @@ export default function LetterArrivalSheet() {
       buttonLayout="vertical"
       buttons={
         <>
-          <Button asChild size="xl" color="brand" variant="fill" isFullWidth onClick={handleClose}>
+          <Button asChild size="xl" color="brand" variant="fill" onClick={handleClose}>
             <Link href="/letter">{t("arrivalOpen")}</Link>
           </Button>
-          <Button size="xl" color="brand" variant="weak" isFullWidth onClick={handleClose}>
+          <Button size="xl" color="brand" variant="weak" onClick={handleClose}>
             {t("arrivalLater")}
           </Button>
         </>

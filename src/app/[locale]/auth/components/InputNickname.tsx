@@ -11,6 +11,7 @@ import { getErrorCode } from "@/apis/instance"
 import { useErrorMessage } from "@/hooks/useErrorMessage"
 import { Link } from "@/i18n/navigation"
 import { nicknameSchema, type NicknameFormValues } from "@/validations/nicknameSchema"
+import { OnboardingButtons } from "./OnboardingLayout"
 
 /** 회원가입: 이름(닉네임)과 친구 초대 코드 입력. 저장되면 onComplete */
 export default function InputNickname({ onComplete }: { onComplete: () => void }) {
@@ -91,7 +92,7 @@ export default function InputNickname({ onComplete }: { onComplete: () => void }
           </span>
         </label>
       </div>
-      <div className="text-subtitle-lg absolute bottom-0 left-0 w-full py-[20px]">
+      <OnboardingButtons>
         <Button
           type="submit"
           size="xl"
@@ -102,7 +103,7 @@ export default function InputNickname({ onComplete }: { onComplete: () => void }
         >
           {t("nextButton")}
         </Button>
-      </div>
+      </OnboardingButtons>
     </motion.form>
   )
 }

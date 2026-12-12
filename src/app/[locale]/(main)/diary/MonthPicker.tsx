@@ -41,7 +41,7 @@ export default function MonthPicker({ title, year, month }: Props) {
         onOpenChange={setIsOpen}
         title={t("pickMonth")}
         buttons={
-          <Button size="xl" color="brand" variant="fill" isFullWidth onClick={handleConfirm}>
+          <Button size="xl" color="brand" variant="fill" onClick={handleConfirm}>
             {t("confirm")}
           </Button>
         }

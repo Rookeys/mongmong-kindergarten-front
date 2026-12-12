@@ -4,6 +4,7 @@ import { slide } from "@/animations/slide"
 import { sleep } from "@/utils/sleep"
 import { motion } from "motion/react"
 import { useEffect } from "react"
+import { CHARACTER_SIZE, OnboardingCenter, TEXT_BOX } from "./OnboardingLayout"
 
 type Props = {
   step: string
@@ -31,9 +32,10 @@ export default function Slide({ step, currentStep, stringValue, delay, onNext }:
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, transition: slide.transition }}
     >
-      <div className="absolute top-[421px] left-1/2 w-full -translate-x-1/2">
+      <OnboardingCenter>
+        <div className={CHARACTER_SIZE} aria-hidden />
         <motion.p
-          className="text-title-sm text-text-primary flex h-[96px] items-center justify-center text-center whitespace-pre-line"
+          className={`text-title-sm text-text-primary whitespace-pre-line ${TEXT_BOX}`}
           initial={slide.initial}
           animate={slide.animate}
           exit={slide.exit}
@@ -41,7 +43,7 @@ export default function Slide({ step, currentStep, stringValue, delay, onNext }:
         >
           {stringValue}
         </motion.p>
-      </div>
+      </OnboardingCenter>
     </motion.div>
   )
 }

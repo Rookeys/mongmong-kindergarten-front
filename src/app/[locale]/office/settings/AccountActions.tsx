@@ -37,8 +37,10 @@ export default function AccountActions() {
   }
 
   return (
-    <div className="mt-auto flex flex-col gap-[8px] px-[20px] pb-[20px]">
-      {withdraw.error && <p className="text-caption-lg text-text-danger">{getErrorMessage(withdraw.error)}</p>}
+    <div className="mt-auto flex flex-col gap-[8px] pb-[20px]">
+      {withdraw.error && (
+        <p className="text-caption-lg text-text-danger px-[20px]">{getErrorMessage(withdraw.error)}</p>
+      )}
       <Button size="xl" color="brand" variant="fill" isFullWidth disabled={isLoggingOut} onClick={handleLogout}>
         {t("logout")}
       </Button>

@@ -34,7 +34,7 @@ export default function LoungeWelcomeSheet() {
       title={t("welcomeTitle")}
       description={t("welcomeDescription")}
       buttons={
-        <Button size="xl" color="brand" variant="fill" isFullWidth onClick={handleClose}>
+        <Button size="xl" color="brand" variant="fill" onClick={handleClose}>
           {t("welcomeConfirm")}
         </Button>
       }

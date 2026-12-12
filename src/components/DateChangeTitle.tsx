@@ -45,7 +45,7 @@ export default function DateChangeTitle({ date, path }: Props) {
         onOpenChange={setIsOpen}
         title={t("pickDate")}
         buttons={
-          <Button size="xl" color="brand" variant="fill" isFullWidth onClick={handleConfirm}>
+          <Button size="xl" color="brand" variant="fill" onClick={handleConfirm}>
             {t("confirm")}
           </Button>
         }

@@ -75,7 +75,7 @@ export default function LetterSentFlow({ letter, character }: Props) {
             size="xl"
             color="brand"
             variant="weak"
-            isFullWidth
+            className="flex-1"
             disabled={updateLetter.isPending}
             onClick={() => saveVisibility({ isPublic: false, allowSns: false })}
           >
@@ -85,7 +85,7 @@ export default function LetterSentFlow({ letter, character }: Props) {
             size="xl"
             color="brand"
             variant="fill"
-            isFullWidth
+            className="flex-1"
             disabled={updateLetter.isPending}
             onClick={() => setIsSnsSheetOpen(true)}
           >
@@ -95,7 +95,7 @@ export default function LetterSentFlow({ letter, character }: Props) {
       )}
 
       {step === "reward" && (
-        <Button asChild size="xl" color="brand" variant="fill" isFullWidth>
+        <Button asChild size="xl" color="brand" variant="fill" className="w-full">
           <Link href="/">{t("goHome")}</Link>
         </Button>
       )}
@@ -111,7 +111,6 @@ export default function LetterSentFlow({ letter, character }: Props) {
               size="xl"
               color="brand"
               variant="weak"
-              isFullWidth
               disabled={updateLetter.isPending}
               onClick={() => saveVisibility({ isPublic: true, allowSns: false })}
             >
@@ -121,7 +120,6 @@ export default function LetterSentFlow({ letter, character }: Props) {
               size="xl"
               color="brand"
               variant="fill"
-              isFullWidth
               disabled={updateLetter.isPending}
               onClick={() => saveVisibility({ isPublic: true, allowSns: true })}
             >

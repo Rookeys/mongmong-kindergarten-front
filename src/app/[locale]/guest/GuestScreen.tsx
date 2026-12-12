@@ -32,7 +32,7 @@ export default function GuestScreen() {
           </article>
           <div className="mt-auto flex flex-col gap-[8px]">
             <p className="text-body-md text-text-secondary text-center">{t("description")}</p>
-            <Button size="xl" color="brand" variant="fill" isFullWidth onClick={() => setIsLoginModalOpen(true)}>
+            <Button size="xl" color="brand" variant="fill" className="w-full" onClick={() => setIsLoginModalOpen(true)}>
               {t("write")}
             </Button>
           </div>

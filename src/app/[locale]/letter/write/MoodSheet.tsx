@@ -36,20 +36,13 @@ export default function MoodSheet({
       buttons={
         <div className="flex w-full flex-col gap-[8px]">
           {errorMessage && <p className="text-caption-lg text-text-danger">{errorMessage}</p>}
-          <Button
-            size="xl"
-            color="brand"
-            variant="fill"
-            isFullWidth
-            disabled={!selectedMood || isSending}
-            onClick={onConfirm}
-          >
+          <Button size="xl" color="brand" variant="fill" disabled={!selectedMood || isSending} onClick={onConfirm}>
             {t("moodConfirm")}
           </Button>
         </div>
       }
     >
-      <GridList columns="3">
+      <GridList columns="3" className="px-[24px]">
         {Object.values(MoodType).map((mood) => (
           <GridListItem
             key={mood}

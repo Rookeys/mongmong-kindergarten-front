@@ -43,7 +43,7 @@ export default function GraduationScreen() {
         </p>
         {graduate.error && <p className="text-caption-lg text-text-danger">{getErrorMessage(graduate.error)}</p>}
       </section>
-      <div className="flex flex-col gap-[8px] px-[20px] pb-[20px]">
+      <div className="flex flex-col gap-[8px] pb-[20px]">
         {graduationCard ? (
           <>
             <Button asChild size="xl" color="brand" variant="fill" isFullWidth>

@@ -97,7 +97,8 @@ export default function DecorateScreen() {
         {toastMessage && <Toast className="absolute bottom-[16px]">{toastMessage}</Toast>}
       </section>
 
-      <section className="bg-background-upper rounded-t-[28px] px-[10px] pt-[20px] pb-[16px]">
+      {/* Figma 꾸미기: 탭바 위에 10px 띄운 바텀시트 */}
+      <section className="bg-background-upper border-border-brand-weak rounded-bottom-sheet mx-[10px] mb-[10px] border pt-[20px] pb-[20px] backdrop-blur-[15px]">
         {itemToBuy ? (
           <ItemPurchasePanel
             item={itemToBuy}
@@ -107,7 +108,7 @@ export default function DecorateScreen() {
           />
         ) : (
           <>
-            <div className="flex gap-[8px] px-[14px] pb-[12px]">
+            <div className="flex gap-[8px] px-[24px] pb-[8px]">
               {Object.values(ItemType).map((type) => (
                 <Chip
                   key={type}
@@ -120,7 +121,8 @@ export default function DecorateScreen() {
                 </Chip>
               ))}
             </div>
-            <GridList columns="3">
+            {/* 디자인시스템 GridList가 1fr이라 긴 이름이 칸을 밀어낸다. 디자인시스템에서 고쳐 배포하면 style을 지운다 */}
+            <GridList columns="3" className="px-[24px]" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
               {itemsOfSelectedType.map((item) => {
                 const ownedItem = ownedItems.find((owned) => owned.itemId === item.id)
                 return (

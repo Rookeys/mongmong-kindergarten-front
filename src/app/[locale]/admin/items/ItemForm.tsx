@@ -104,7 +104,14 @@ export default function ItemForm({ item }: { item?: GetItemResponseDto }) {
           </label>
         )}
         {error && <p className="text-caption-lg text-text-danger">{getErrorMessage(error)}</p>}
-        <Button type="submit" size="xl" color="brand" variant="fill" isFullWidth disabled={!isValid || isPending}>
+        <Button
+          type="submit"
+          size="xl"
+          color="brand"
+          variant="fill"
+          className="w-full"
+          disabled={!isValid || isPending}
+        >
           저장
         </Button>
       </form>

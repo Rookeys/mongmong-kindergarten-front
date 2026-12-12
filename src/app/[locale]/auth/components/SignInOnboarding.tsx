@@ -8,6 +8,7 @@ import { Button } from "@kojaem/mongmong"
 import { Link } from "@/i18n/navigation"
 import Slide from "@/app/[locale]/auth/components/Slide"
 import SlideWithButton from "@/app/[locale]/auth/components/SlideWithButton"
+import { CHARACTER_SIZE, OnboardingCenter, TEXT_BOX } from "@/app/[locale]/auth/components/OnboardingLayout"
 
 const SCREEN_MS = 2500
 
@@ -25,13 +26,11 @@ export default function OnboardingPage() {
   >("introduceCharacter")
 
   return (
-    <div
-      className="text-title-sm text-text-primary relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-cover bg-center bg-no-repeat"
-      style={{
-        backgroundImage: "url('/assets/images/background.png')"
-      }}
-    >
-      <img src="/onboarding.gif" alt="" className="mx-auto mt-[197px] h-[200px] w-[200px]" />
+    <div className="text-title-sm text-text-primary bg-night-sky relative min-h-dvh w-full overflow-hidden">
+      <OnboardingCenter>
+        <img src="/onboarding.gif" alt="" className={CHARACTER_SIZE} />
+        <div className={TEXT_BOX} aria-hidden />
+      </OnboardingCenter>
       <AnimatePresence mode="wait">
         {step === "introduceCharacter" && (
           <SlideWithButton
@@ -100,9 +99,9 @@ export default function OnboardingPage() {
             currentStep={step}
             stringValue={t("loginMemoryIntro")}
             buttonEl={
-              <div className="text-subtitle-lg mb-[35px] flex flex-col items-center justify-center">
+              <div className="flex flex-col gap-[8px] px-[20px]">
                 <button
-                  className="mb-gap-xl flex w-full justify-center rounded-[16px] bg-[#FEE500] p-[17px] text-[#262200]"
+                  className="text-subtitle-lg rounded-button-xl flex min-h-[56px] w-full items-center justify-center bg-[#FEE500] px-[24px] text-[#262200]"
                   onClick={() => signIn("kakao", { callbackUrl: `/${locale}/auth/sign-in` })}
                 >
                   <img src="/signIn-logo-kakao.png" alt="" className="mr-[8px] w-[20px]" />
@@ -111,7 +110,7 @@ export default function OnboardingPage() {
                 {/* 비회원은 오늘 질문만 볼 수 있다 (답장은 로그인 필요) */}
                 <Link
                   href="/guest"
-                  className="rounded-button-l text-text-brand bg-fill-brand-weak w-full p-[17px] text-center"
+                  className="text-subtitle-lg rounded-button-xl bg-fill-brand text-text-strong flex min-h-[56px] w-full items-center justify-center px-[24px]"
                 >
                   {tLogin("startGuest")}
                 </Link>

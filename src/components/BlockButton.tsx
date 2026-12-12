@@ -41,17 +41,10 @@ export default function BlockButton({ letterId }: { letterId: string }) {
         description={t("blockDescription")}
         buttons={
           <>
-            <Button size="xl" color="brand" variant="weak" isFullWidth onClick={() => setIsOpen(false)}>
+            <Button size="xl" color="brand" variant="weak" onClick={() => setIsOpen(false)}>
               {t("reportCancel")}
             </Button>
-            <Button
-              size="xl"
-              color="brand"
-              variant="fill"
-              isFullWidth
-              disabled={blockAuthor.isPending}
-              onClick={handleBlock}
-            >
+            <Button size="xl" color="brand" variant="fill" disabled={blockAuthor.isPending} onClick={handleBlock}>
               {t("block")}
             </Button>
           </>

@@ -62,13 +62,13 @@ export default function ShareCardButtons({ cardRef, fileName, shareText }: Props
   }
 
   return (
-    <div className="mt-auto flex flex-col items-center gap-[12px] px-[20px] pb-[20px]">
+    <div className="mt-auto flex flex-col items-center gap-[12px] pb-[20px]">
       {toastMessage && <Toast>{toastMessage}</Toast>}
-      <div className="flex w-full gap-[8px]">
-        <Button size="xl" color="brand" variant="weak" isFullWidth onClick={handleSave}>
+      <div className="flex w-full gap-[8px] px-[20px]">
+        <Button size="xl" color="brand" variant="weak" className="flex-1" onClick={handleSave}>
           {t("save")}
         </Button>
-        <Button size="xl" color="brand" variant="fill" isFullWidth onClick={handleShare}>
+        <Button size="xl" color="brand" variant="fill" className="flex-1" onClick={handleShare}>
           {t("share")}
         </Button>
       </div>

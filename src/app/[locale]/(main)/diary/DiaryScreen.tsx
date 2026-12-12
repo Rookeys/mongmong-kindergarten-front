@@ -74,7 +74,7 @@ export default function DiaryScreen({ month: monthParam }: { month?: string }) {
       </section>
 
       {todayQuestion && !todayQuestion.letterId && (
-        <div className="mt-auto px-[20px] pb-[20px]">
+        <div className="mt-auto pb-[20px]">
           <Button asChild size="xl" color="brand" variant="fill" isFullWidth>
             <Link href="/letter/write">{t("writeToday")}</Link>
           </Button>

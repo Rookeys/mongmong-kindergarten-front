@@ -71,7 +71,7 @@ export default function HomeScreen() {
 
       <section className="flex flex-col gap-[12px] px-[20px] pb-[12px]">
         {character.canGraduate && (
-          <Button asChild size="xl" color="brand" variant="fill" isFullWidth>
+          <Button asChild size="xl" color="brand" variant="fill" className="w-full">
             <Link href="/graduation">{t("graduate", { name: characterName })}</Link>
           </Button>
         )}

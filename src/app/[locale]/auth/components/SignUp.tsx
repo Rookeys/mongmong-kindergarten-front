@@ -10,6 +10,7 @@ import { cn } from "@/utils/cn"
 import { Button } from "@kojaem/mongmong"
 import Slide from "./Slide"
 import SlideWithButton from "./SlideWithButton"
+import { CHARACTER_SIZE, TEXT_BOX } from "./OnboardingLayout"
 
 const SCREEN_MS = 2500
 
@@ -30,22 +31,23 @@ export default function SignUp() {
 
   return (
     <div className="bg-background-default">
-      <div
-        className="text-title-sm text-text-primary relative flex min-h-screen w-full flex-col justify-start overflow-hidden bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: "url('/assets/images/background.png')"
-        }}
-      >
-        <motion.img
-          layout
-          src="/onboarding.gif"
-          alt=""
+      <div className="text-title-sm text-text-primary bg-night-sky relative min-h-dvh w-full overflow-hidden">
+        {/* 이름 입력 때만 캐릭터가 작아져 위로 올라간다. 나머지는 OnboardingCenter와 같은 자리 */}
+        <div
           className={cn(
-            "mx-auto",
-            step === "inputNicknmae" ? "mt-[54px] h-[100px] w-[100px]" : "mt-[197px] h-[200px] w-[200px]"
+            "absolute inset-x-0 top-0 bottom-[140px] flex flex-col items-center",
+            step === "inputNicknmae" ? "justify-start pt-[56px]" : "justify-center"
           )}
-          transition={imageTransition}
-        />
+        >
+          <motion.img
+            layout
+            src="/onboarding.gif"
+            alt=""
+            className={step === "inputNicknmae" ? "size-[100px]" : CHARACTER_SIZE}
+            transition={imageTransition}
+          />
+          {step !== "inputNicknmae" && <div className={TEXT_BOX} aria-hidden />}
+        </div>
         <AnimatePresence mode="wait">
           {step === "question" && (
             <Slide
