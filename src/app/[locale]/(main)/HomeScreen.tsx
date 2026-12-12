@@ -59,7 +59,8 @@ export default function HomeScreen() {
         </div>
       </header>
 
-      <section className="relative flex h-[398px] flex-col items-center justify-end gap-[4px] overflow-hidden">
+      {/* Figma 360×800에서는 398px. 키가 작은 휴대폰(iPhone SE)에서는 방을 줄여 아래 카드가 탭바에 가리지 않게 한다 */}
+      <section className="relative flex h-[clamp(300px,50dvh,398px)] flex-col items-center justify-end gap-[4px] overflow-hidden">
         <img
           src="/assets/images/home-room.gif"
           alt=""
