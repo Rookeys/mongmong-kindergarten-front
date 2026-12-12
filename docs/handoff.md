@@ -4,11 +4,11 @@
 
 ## 레포
 
-| 레포         | GitHub                                       | 기본 브랜치    | 상태 (2026-12-08)                                              |
-| ------------ | -------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| 프론트       | `Rookeys/mongmong-kindergarten-front`        | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전) |
-| 백엔드       | `Rookeys/mongmong-kindergarten-back`         | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전) |
-| 디자인시스템 | `KoJaem/mongmong-kindergarten-design-system` | `dev` → `main` | 0.0.11 배포됨 (MonaS12 글꼴, 모달 색). 프론트가 0.0.11을 쓴다  |
+| 레포         | GitHub                                       | 기본 브랜치    | 상태 (2026-12-08)                                                    |
+| ------------ | -------------------------------------------- | -------------- | -------------------------------------------------------------------- |
+| 프론트       | `Rookeys/mongmong-kindergarten-front`        | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전)       |
+| 백엔드       | `Rookeys/mongmong-kindergarten-back`         | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전)       |
+| 디자인시스템 | `KoJaem/mongmong-kindergarten-design-system` | `dev` → `main` | 0.0.12 배포됨 (GridList 칸 너비, 2026-12-12). 프론트가 0.0.12를 쓴다 |
 
 - Figma 파일 키 `26IWfhgnKSWLXfzNLwn8Gw`, MVP 화면은 "03. 1차 MVP" 페이지(2:24). 앱은 Dark 모드만 쓴다.
 - 할 일은 이 레포 `TODO.md` 하나로 관리한다. 레포마다 TODO를 따로 만들지 않는다.

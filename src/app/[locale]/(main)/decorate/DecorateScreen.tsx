@@ -121,8 +121,7 @@ export default function DecorateScreen() {
                 </Chip>
               ))}
             </div>
-            {/* 디자인시스템 GridList가 1fr이라 긴 이름이 칸을 밀어낸다. 디자인시스템에서 고쳐 배포하면 style을 지운다 */}
-            <GridList columns="3" className="px-[24px]" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+            <GridList columns="3" className="px-[24px]">
               {itemsOfSelectedType.map((item) => {
                 const ownedItem = ownedItems.find((owned) => owned.itemId === item.id)
                 return (
