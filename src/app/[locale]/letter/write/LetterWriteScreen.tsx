@@ -117,7 +117,7 @@ export default function LetterWriteScreen({ date }: { date?: string }) {
       <PreviousLetters letters={previousLetters} />
 
       {!writtenLetter && answer.trim() && (
-        <div className="sticky bottom-0 mt-auto px-[20px] pb-[20px]">
+        <div className="sticky bottom-0 mt-auto pb-[20px]">
           {/* 지난 날짜 답장은 꿈조각을 쓰므로 먼저 확인받는다 */}
           <Button
             size="xl"

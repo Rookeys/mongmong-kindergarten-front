@@ -51,7 +51,7 @@ export default function LetterScreen() {
         </article>
       </section>
 
-      <div className="mt-auto flex flex-col gap-[8px] px-[20px] pb-[20px]">
+      <div className="mt-auto flex flex-col gap-[8px] pb-[20px]">
         {hasReplied ? (
           <Button size="xl" color="brand" variant="fill" isFullWidth disabled>
             {t("alreadyWritten")}

@@ -65,7 +65,7 @@ export default function QuestionForm({ seriesId, orderNum, defaultValues }: Prop
           size="xl"
           color="brand"
           variant="fill"
-          isFullWidth
+          className="w-full"
           disabled={!isValid || upsertQuestions.isPending}
         >
           저장

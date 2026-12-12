@@ -50,14 +50,13 @@ export default function ReportButton({ letterId }: { letterId: string }) {
         description={t("reportDescription")}
         buttons={
           <>
-            <Button size="xl" color="brand" variant="weak" isFullWidth onClick={closeSheet}>
+            <Button size="xl" color="brand" variant="weak" onClick={closeSheet}>
               {t("reportCancel")}
             </Button>
             <Button
               size="xl"
               color="brand"
               variant="fill"
-              isFullWidth
               disabled={addReport.isPending}
               onClick={handleSubmit(onSubmit)}
             >
@@ -70,7 +69,7 @@ export default function ReportButton({ letterId }: { letterId: string }) {
           name="reasonType"
           control={control}
           render={({ field }) => (
-            <div className="flex flex-wrap gap-[8px]">
+            <div className="flex flex-wrap gap-[8px] px-[24px]">
               {Object.values(LetterReportReasonType).map((reason) => (
                 <Chip
                   key={reason}

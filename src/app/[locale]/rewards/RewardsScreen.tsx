@@ -89,13 +89,12 @@ export default function RewardsScreen() {
               size="xl"
               color="brand"
               variant="fill"
-              isFullWidth
               disabled={checkAttendance.isPending}
               onClick={handleAttendance}
             >
               {t("receiveShort")}
             </Button>
-            <Button asChild size="xl" color="brand" variant="weak" isFullWidth>
+            <Button asChild size="xl" color="brand" variant="weak">
               <Link href="/letter/write">{t("writeReply")}</Link>
             </Button>
           </>

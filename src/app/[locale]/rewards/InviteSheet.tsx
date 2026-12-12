@@ -40,16 +40,16 @@ export default function InviteSheet({ open, onOpenChange, inviteCode, onCopied }
       buttonLayout="vertical"
       buttons={
         <>
-          <Button size="xl" color="brand" variant="fill" isFullWidth onClick={handleInvite}>
+          <Button size="xl" color="brand" variant="fill" onClick={handleInvite}>
             {t("inviteSend")}
           </Button>
-          <Button size="xl" color="brand" variant="weak" isFullWidth onClick={() => onOpenChange(false)}>
+          <Button size="xl" color="brand" variant="weak" onClick={() => onOpenChange(false)}>
             {t("close")}
           </Button>
         </>
       }
     >
-      <ul className="flex flex-col gap-[16px]">
+      <ul className="flex flex-col gap-[16px] px-[24px] pt-[12px]">
         {INVITE_STEPS.map((step) => (
           <li key={step} className="flex items-start gap-[12px]">
             <CharacterFace />

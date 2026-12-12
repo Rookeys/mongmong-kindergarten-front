@@ -23,7 +23,7 @@ export default function InstallGuide() {
         onOpenChange={setIsGuideOpen}
         title={t("guideTitle")}
         buttons={
-          <Button size="xl" color="brand" variant="fill" isFullWidth onClick={() => setIsGuideOpen(false)}>
+          <Button size="xl" color="brand" variant="fill" onClick={() => setIsGuideOpen(false)}>
             {t("close")}
           </Button>
         }

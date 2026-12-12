@@ -16,7 +16,7 @@ export default function AdminItemsScreen() {
   return (
     <main className="bg-night-sky flex min-h-dvh flex-col">
       <BackTopNavigation title="아이템" />
-      <div className="px-[20px] py-[12px]">
+      <div className="py-[12px]">
         <Button asChild size="l" color="brand" variant="fill" isFullWidth>
           <Link href="/admin/items/new">새 아이템</Link>
         </Button>

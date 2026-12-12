@@ -46,6 +46,7 @@
 모두 다른 것이 정해져야 시작할 수 있다.
 
 - [x] 안드로이드 앱(TWA): `android/`. 패키지 `today.mongmong.app`. 나중에 AdMob을 붙일 때 Capacitor로 바꾸며 같은 패키지 이름·서명 키를 쓴다
+- [ ] 디자인시스템 GridList 칸 너비 수정(`fix/grid-list-overflow-kojaem`)이 배포되면 버전을 올리고 꾸미기 화면 GridList의 `style`을 지운다
 - [ ] 디자인 반영: `docs/designer-request.md`
 - [ ] AdMob과 광고 보상 서버 검증(SSV): 계정이 생기면. 끝나면 `POST /rewards/ad-view` 차단을 푼다
 

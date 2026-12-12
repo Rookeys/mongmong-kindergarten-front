@@ -16,7 +16,7 @@ export default function AdminNoticesScreen() {
   return (
     <main className="bg-night-sky flex min-h-dvh flex-col">
       <BackTopNavigation title="공지" />
-      <div className="px-[20px] py-[12px]">
+      <div className="py-[12px]">
         <Button asChild size="l" color="brand" variant="fill" isFullWidth>
           <Link href="/admin/notices/new">새 공지</Link>
         </Button>

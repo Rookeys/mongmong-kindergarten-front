@@ -3,6 +3,7 @@
 import { slide } from "@/animations/slide"
 import { motion } from "motion/react"
 import { ReactNode } from "react"
+import { CHARACTER_SIZE, OnboardingButtons, OnboardingCenter, TEXT_BOX } from "./OnboardingLayout"
 
 type Props = {
   step:
@@ -37,9 +38,10 @@ export default function SlideWithButton({ step, currentStep, stringValue, button
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, transition: slide.transition }}
     >
-      <div className="absolute top-[421px] left-1/2 w-full -translate-x-1/2">
+      <OnboardingCenter>
+        <div className={CHARACTER_SIZE} aria-hidden />
         <motion.p
-          className="text-title-sm text-text-primary flex h-[96px] items-center justify-center text-center whitespace-pre-line"
+          className={`text-title-sm text-text-primary whitespace-pre-line ${TEXT_BOX}`}
           initial={slide.initial}
           animate={slide.animate}
           exit={slide.exit}
@@ -47,8 +49,8 @@ export default function SlideWithButton({ step, currentStep, stringValue, button
         >
           {stringValue}
         </motion.p>
-      </div>
-      {step === currentStep && <div className="absolute bottom-0 left-0 w-full py-[20px]">{buttonEl}</div>}
+      </OnboardingCenter>
+      {step === currentStep && <OnboardingButtons>{buttonEl}</OnboardingButtons>}
     </motion.div>
   )
 }

@@ -102,7 +102,14 @@ export default function NoticeForm({ notice }: { notice?: GetNoticeResponseDto }
           게시하기 (끄면 관리자만 보여요)
         </label>
         {error && <p className="text-caption-lg text-text-danger">{getErrorMessage(error)}</p>}
-        <Button type="submit" size="xl" color="brand" variant="fill" isFullWidth disabled={!isValid || isPending}>
+        <Button
+          type="submit"
+          size="xl"
+          color="brand"
+          variant="fill"
+          className="w-full"
+          disabled={!isValid || isPending}
+        >
           저장
         </Button>
         {notice && (
@@ -111,7 +118,7 @@ export default function NoticeForm({ notice }: { notice?: GetNoticeResponseDto }
             size="xl"
             color="brand"
             variant="weak"
-            isFullWidth
+            className="w-full"
             disabled={isPending}
             onClick={handleRemove}
           >
