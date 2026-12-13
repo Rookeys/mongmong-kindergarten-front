@@ -59,7 +59,7 @@ step_api_record() {
 }
 
 step_secrets() {
-  bold "4. 실행 변수 (Worker $WORKER의 Secret)"
+  bold "4. 실행 변수 (Worker ${WORKER}의 Secret)"
   local existing
   existing=$(wrangler secret list --name "$WORKER" 2>/dev/null || true)
   if [[ "$existing" == *"KAKAO_CLIENT_SECRET"* ]]; then
