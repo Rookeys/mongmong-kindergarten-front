@@ -20,7 +20,12 @@ ok() { printf '  \033[32m✓\033[0m %s\n' "$1"; }
 warn() { printf '  \033[33m!\033[0m %s\n' "$1"; }
 ask() { local answer; read -r -p "  $1 " answer </dev/tty; echo "$answer"; }
 ask_secret() { local answer; read -r -s -p "  $1 " answer </dev/tty; echo >&2; echo "$answer"; }
-pause() { read -r -p "  다 했으면 Enter " _ </dev/tty; }
+# 화면에서 할 일을 기다린다. $1: 끝내고 넘어갈 다음 단계 설명
+pause() {
+  echo
+  echo "  → 위 내용을 브라우저 화면에서 설정해 주세요."
+  read -r -p "  설정을 마쳤으면 이 터미널에서 Enter를 누르세요. $1 " _ </dev/tty
+}
 wrangler() { pnpm exec wrangler "$@"; }
 
 step_login() {
@@ -109,7 +114,7 @@ step_builds() {
   echo
   echo "  도메인($DOMAIN)은 wrangler.jsonc의 routes에 있어서 main이 처음 배포될 때 자동으로 붙어요"
   [[ "$(ask '화면을 열까요? (Y/n)')" == "n" ]] || open "https://dash.cloudflare.com/?to=/:account/workers/services/view/$WORKER/production/settings"
-  pause
+  pause "(다음: 접속 확인)"
 }
 
 step_kakao() {
@@ -122,7 +127,7 @@ step_kakao() {
   echo "  [카카오 로그인] : 사용 설정 ON, 동의항목에서 이메일(선택)"
   echo "  사이트 도메인은 필요 없다 (JavaScript SDK·공유 링크를 쓰지 않고 서버에서 REST로 로그인한다)"
   [[ "$(ask '화면을 열까요? (Y/n)')" == "n" ]] || open "https://developers.kakao.com/console/app/1387847"
-  pause
+  pause "(다음: 방금 확인한 REST API 키와 클라이언트 시크릿을 입력받아요)"
 }
 
 step_check() {
