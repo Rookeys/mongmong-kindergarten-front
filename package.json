@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:setup": "bash scripts/cloudflare-setup.sh",
     "lint": "eslint",
     "api:sync": "curl -sf ${API_DOCS_URL:-http://localhost:4000/api-docs-json} -o openapi.json && prettier --write openapi.json && pnpm api:generate",
     "api:generate": "orval --config orval.config.ts"

@@ -6,6 +6,8 @@
 
 ## 처음 한 번
 
+`pnpm cf:setup`을 터미널에서 실행하면 아래 순서를 단계별로 진행한다(로그인, 네임서버·API 레코드 확인, 실행 변수 넣기, 레포 연결·카카오 콘솔에 넣을 값 안내, 확인). 몇 번을 다시 실행해도 되고, `pnpm cf:setup check`는 상태만 확인한다. 아래는 같은 내용을 손으로 할 때의 설명이다.
+
 1. **도메인을 Cloudflare에 넣는다.** Cloudflare에서 `mongmong.today`를 추가하고, 도메인을 산 곳에서 네임서버를 Cloudflare가 알려 주는 두 개로 바꾼다.
 2. **API 레코드**: DNS에 `api` A 레코드를 서버 공인 IP로 넣고 **DNS only(회색 구름)** 로 둔다. 프록시(주황 구름)를 켜면 백엔드 `TRUST_PROXY_HOPS`를 `2`로 바꿔야 하고, 답장이 Cloudflare를 거치므로 개인정보 처리방침도 고쳐야 한다.
 3. **Worker 만들기**: Workers & Pages → Create → GitHub에서 이 레포를 고른다. 이름은 `wrangler.jsonc`의 `name`과 같은 `mongmong-front`로 한다.
@@ -34,7 +36,7 @@
    | `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET` | 카카오 REST API 키와 Client Secret                                                           |
    | `ANDROID_CERT_SHA256`                    | 안드로이드 앱 서명 키 SHA-256 지문(콤마로 구분). 앱을 올린 뒤에 넣는다 (`android/README.md`) |
 
-6. **도메인 연결**: Worker → Settings → Domains & Routes → Custom domain에 `mongmong.today`를 추가한다. DNS 레코드와 인증서는 Cloudflare가 만든다.
+6. **도메인 연결**: `wrangler.jsonc`의 `routes`에 `mongmong.today`가 Custom domain으로 들어 있어서 `main`이 처음 배포될 때 자동으로 붙는다. DNS 레코드와 인증서도 Cloudflare가 만든다. 그 전에 DNS에 `mongmong.today` A·CNAME 레코드가 있으면 지운다.
 7. 카카오 개발자 콘솔에서 플랫폼 > Web 사이트 도메인에 `https://mongmong.today`를, 카카오 로그인 Redirect URI에 `https://mongmong.today/api/auth/callback/kakao`를 추가한다.
 8. 백엔드 `deploy/.env`의 `CORS_ORIGIN`이 `https://mongmong.today`인지 확인한다.
 
