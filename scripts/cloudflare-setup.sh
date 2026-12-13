@@ -59,7 +59,7 @@ step_api_record() {
 }
 
 step_secrets() {
-  bold "4. 실행 변수 (Worker ${WORKER}의 Secret)"
+  bold "5. 실행 변수 (Worker ${WORKER}의 Secret)"
   local existing
   existing=$(wrangler secret list --name "$WORKER" 2>/dev/null || true)
   if [[ "$existing" == *"KAKAO_CLIENT_SECRET"* ]]; then
@@ -68,8 +68,8 @@ step_secrets() {
   fi
 
   local kakao_id kakao_secret auth_secret android
-  kakao_id=$(ask "카카오 REST API 키:")
-  kakao_secret=$(ask_secret "카카오 Client Secret (입력이 보이지 않아요):")
+  kakao_id=$(ask "카카오 REST API 키 ([앱] > [플랫폼 키] > [REST API 키]):")
+  kakao_secret=$(ask_secret "카카오 클라이언트 시크릿 코드 (같은 화면, 입력이 보이지 않아요):")
   android=$(ask "안드로이드 서명 키 SHA-256 지문 (콤마로 구분, 아직 없으면 Enter):")
   auth_secret=$(openssl rand -hex 32)
   if [[ -z "$kakao_id" || -z "$kakao_secret" ]]; then
@@ -93,7 +93,7 @@ step_secrets() {
 }
 
 step_builds() {
-  bold "5. GitHub 레포 연결 (Workers Builds, 화면에서 한 번)"
+  bold "6. GitHub 레포 연결 (Workers Builds, 화면에서 한 번)"
   echo "  Cloudflare > Workers & Pages > $WORKER > Settings > Build > Connect"
   echo "  레포: Rookeys/mongmong-kindergarten-front"
   echo
@@ -113,10 +113,14 @@ step_builds() {
 }
 
 step_kakao() {
-  bold "6. 카카오 개발자 콘솔 (앱 ID 1387847)"
-  echo "  앱 > 플랫폼 > Web > 사이트 도메인 : $SITE_URL"
-  echo "  카카오 로그인 > Redirect URI    : $SITE_URL/api/auth/callback/kakao"
-  echo "  카카오 로그인 활성화, 동의 항목 이메일(선택), Client Secret 사용 확인"
+  bold "4. 카카오 개발자 콘솔 (앱 ID 1387847, 2025-12 바뀐 메뉴 기준)"
+  echo "  [앱] > [플랫폼 키] > [REST API 키] 에서:"
+  echo "    리다이렉트 URI     : $SITE_URL/api/auth/callback/kakao 추가"
+  echo "                         (개발용 http://localhost:3000/api/auth/callback/kakao 는 그대로 둔다)"
+  echo "    클라이언트 시크릿  : 코드가 없으면 생성, 활성화 ON"
+  echo "    REST API 키 값과 클라이언트 시크릿 코드는 다음 단계에서 붙여 넣는다"
+  echo "  [카카오 로그인] : 사용 설정 ON, 동의항목에서 이메일(선택)"
+  echo "  사이트 도메인은 필요 없다 (JavaScript SDK·공유 링크를 쓰지 않고 서버에서 REST로 로그인한다)"
   [[ "$(ask '화면을 열까요? (Y/n)')" == "n" ]] || open "https://developers.kakao.com/console/app/1387847"
   pause
 }
@@ -141,8 +145,8 @@ fi
 step_login
 step_nameservers
 step_api_record
+step_kakao
 step_secrets
 step_builds
-step_kakao
 step_check
 bold "남은 일: 백엔드 main 머지·서버 실행 → 프론트 dev → main 머지 (docs/deploy.md)"

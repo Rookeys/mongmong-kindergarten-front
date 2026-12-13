@@ -27,7 +27,7 @@
 ## 1. 배포까지 내가 할 일
 
 - [ ] **DNS**: 네임서버를 Cloudflare로 바꾸고 `api.mongmong.today` → 서버 공인 IP(DNS only). `mongmong.today`는 Worker의 Custom domain으로 붙인다 (`docs/deploy.md`)
-- [ ] **카카오 개발자 콘솔**: Web 사이트 도메인과 운영 Redirect URI 추가, 카카오 로그인 활성화와 동의 항목(이메일 선택) 확인
+- [ ] **카카오 개발자 콘솔**: [앱] > [플랫폼 키] > [REST API 키]에서 운영 리다이렉트 URI 추가, 클라이언트 시크릿 활성화. 카카오 로그인 사용 설정과 동의항목(이메일 선택) 확인 (`pnpm cf:setup` 4단계)
 - [ ] **온프레미스 서버**: Docker 설치, HTTPS 리버스 프록시, `deploy/.env` 채우고 실행, 질문 넣기 (백엔드 `docs/deploy.md`)
 - [ ] **알림 설정**: 푸시 키, 슬랙 Incoming Webhook, 외부 서버 감시 (백엔드 `docs/deploy.md`)
 - [ ] **Cloudflare Workers**: 레포 연결, 빌드 변수와 실행 변수 입력, Custom domain (`docs/deploy.md`)
