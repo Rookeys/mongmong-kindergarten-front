@@ -106,7 +106,8 @@ step_builds() {
   echo "  Build command     : cp .npmrc.example .npmrc && pnpm install --frozen-lockfile && pnpm exec opennextjs-cloudflare build"
   echo "  Deploy command    : pnpm exec opennextjs-cloudflare deploy -- --keep-vars"
   echo
-  echo "  Build variables and secrets:"
+  echo "  Build variables and secrets (Settings > Build 안에 있는 칸이에요."
+  echo "  Settings > Variables and Secrets는 실행 변수 칸이라 여기에 넣으면 빌드에 전달되지 않아요):"
   echo "    SKIP_DEPENDENCY_INSTALL = 1"
   echo "    GH_PACKAGES_TOKEN       = <read:packages 권한 GitHub 토큰> (Secret으로)"
   echo "    NEXT_PUBLIC_API_ROOT    = https://$API_DOMAIN"
