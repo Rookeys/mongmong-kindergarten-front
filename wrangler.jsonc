@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mongmong-front",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // main이 배포될 때 mongmong.today를 이 Worker에 붙인다 (DNS 레코드와 인증서는 Cloudflare가 만든다)
+  "routes": [{ "pattern": "mongmong.today", "custom_domain": true }],
+  "dev": {
+    "port": 3000
+  },
+  "observability": {
+    "enabled": true
+  }
+}

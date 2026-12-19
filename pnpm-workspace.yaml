@@ -1,0 +1,9 @@
+# Native/postinstall builds required by Next.js and tooling.
+# https://pnpm.io/settings#allowbuilds
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true
