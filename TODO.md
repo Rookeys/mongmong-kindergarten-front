@@ -46,13 +46,15 @@
 - [ ] **프론트 `dev` → `main` 머지**: Workers Builds가 처음 배포하면서 `mongmong.today` 도메인과 인증서가 자동으로 붙는다(`wrangler.jsonc` routes). 빌드 실패면 Cloudflare 빌드 로그 확인
 - [ ] (선택) Cloudflare → `mongmong-front` → Settings → Builds의 **Previews Base** 탭에서 미리보기 빌드 끄기. 켜져 있으면 `dev`·기능 브랜치 푸시마다 실패하는 미리보기 빌드가 생긴다
 - [ ] **약관 읽어 보기**: `src/constants/legal.ts`. 시행일 2026-12-06, 문의처는 운영자 이메일. 운영 중인 다른 서비스 방침을 참고했고 법률 검토를 받은 문서는 아니다. 고치면 시행일도 바꾼다
-- [ ] **전체 화면 확인**: 모든 화면을 보고 그림·문구를 고친다 (iPhone SE 크기 캡처는 2026-12-12에 확인함)
-- [ ] **실제 카카오 계정으로 확인**: 가입 → 이름 → 홈 → 답장 → 로그아웃 → 다시 로그인 → 탈퇴 → 재가입. iPhone 홈 화면에 추가한 상태에서 로그인과 알림도 확인
-- [ ] **관리자 지정과 백업 복구 연습** 1회, 백업 파일을 다른 장비로도 복사
+- [ ] **전체 화면 확인**: 모든 화면을 보고 그림·문구를 고친다 (iPhone SE 크기 캡처는 2026-12-12에 확인함). 볼 화면: `/auth/sign-in`(온보딩), `/auth/sign-up`(이름·동의·초대 코드), `/guest`, `/`(답장 전·후, 편지 도착), `/letter`, `/letter/write`(기분·날짜·공개·지난 날짜), `/questions`, `/diary`, `/lounge`(신고·차단), `/decorate`(구매·입기·꿈조각 부족), `/office`, `/rewards`(출석·초대), `/rewards/history`, `/graduation`, `/office/album`, `/office/settings`(알림·언어·탈퇴), `/office/settings/blocks`, `/office/notices`, `/terms`, `/privacy`, 없는 주소, `/admin`, `/en`·`/ja`(잘리거나 어색한 문구)
+- [ ] **질문 번역 훑어보기**: 백엔드 `deploy/questions/en.csv`, `ja.csv`. 원어민 검수를 받은 번역은 아니다
+- [ ] **푸시 알림 문구·시각 정하기**: 지금은 "오늘의 편지가 기다리고 있어요. 답장을 써 볼까요?", 매일 20시(KST), 그날 답장하지 않은 사람에게만 (백엔드 `push.constants.ts`)
+- [ ] **실제 카카오 계정으로 확인**: 가입 → 이름 → 홈 → 답장 → 로그아웃 → 다시 로그인 → 탈퇴 → 재가입. iPhone은 Safari에서 홈 화면에 추가한 뒤 로그인과 알림 켜기, 안드로이드는 Chrome에서 알림 켜기. 답장하지 않은 날 20시 알림이 오는지, 다음 날에도 로그인이 유지되는지
+- [ ] **관리자 지정과 백업 복구 연습** 1회, 백업 파일을 다른 장비로도 복사. 관리자는 한 번 로그인한 뒤 DB에서 지정하고 다시 로그인한다 (백엔드 `docs/deploy.md` "운영 작업")
 - [ ] **공개 전에 정하기**: 임시 그림과 임시 꾸미기 아이템 4개로 공개할지. 아이템은 DB 데이터라 공개 뒤에 바꾸면 이미 산 아이템을 정리하는 작업이 따로 필요하다
 - [ ] **안드로이드 앱 올리기**: 업로드 키 만들기 → `bundleRelease` → Play Console에 올리기 → 서명 키 지문을 Cloudflare 실행 변수 `ANDROID_CERT_SHA256`에 넣기 (`android/README.md`)
 
-나중에 줄 것: 디자인 결과물, Play Console 개발자 계정, AdMob 계정.
+나중에 줄 것: 디자인 결과물, Play Console 개발자 계정(스토어 설명·스크린샷·개인정보 처리방침 주소 `https://mongmong.today/privacy`를 같이 채운다), AdMob 계정.
 
 ## 2. Claude가 할 일
 
