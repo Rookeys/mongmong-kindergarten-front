@@ -1,13 +1,13 @@
 # 작업 이어하기 (다른 PC, 새 세션용)
 
-새 세션은 이 파일과 `TODO.md`를 먼저 읽는다. 2026-12-08에 정리했다.
+새 세션은 이 파일과 `TODO.md`를 먼저 읽는다. 2026-12-08에 정리했고 2026-12-19에 최신화했다.
 
 ## 레포
 
-| 레포         | GitHub                                       | 기본 브랜치    | 상태 (2026-12-08)                                                    |
+| 레포         | GitHub                                       | 기본 브랜치    | 상태 (2026-12-19)                                                    |
 | ------------ | -------------------------------------------- | -------------- | -------------------------------------------------------------------- |
-| 프론트       | `Rookeys/mongmong-kindergarten-front`        | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전)       |
-| 백엔드       | `Rookeys/mongmong-kindergarten-back`         | `dev`          | 개발 PR 모두 `dev`에 머지됨. `main`은 첫 커밋 그대로 (배포 전)       |
+| 프론트       | `Rookeys/mongmong-kindergarten-front`        | `dev`          | Cloudflare Workers 배포 준비 끝. `main`은 첫 커밋 그대로 (배포 전)   |
+| 백엔드       | `Rookeys/mongmong-kindergarten-back`         | `dev`          | `main` 머지와 서버 준비 전. 릴리즈 설정 PR(`ci/release-notes`) 대기  |
 | 디자인시스템 | `KoJaem/mongmong-kindergarten-design-system` | `dev` → `main` | 0.0.12 배포됨 (GridList 칸 너비, 2026-12-12). 프론트가 0.0.12를 쓴다 |
 
 - Figma 파일 키 `26IWfhgnKSWLXfzNLwn8Gw`, MVP 화면은 "03. 1차 MVP" 페이지(2:24). 앱은 Dark 모드만 쓴다.
@@ -21,7 +21,8 @@
 - 묻지 말고 작업 단위로 진행하고, 작업마다 기능 브랜치에 커밋하고 푸시한다. 애매한 것은 합리적으로 정하고 `TODO.md`에 적는다.
 - PR은 직접 만들지 않는다(`gh pr create` 금지). compare URL(`https://github.com/<owner>/<repo>/compare/<base>...<head>?quick_pull=1&title=...&body=...`)에 한국어 제목과 본문을 URL 인코딩해 넣어 링크로 준다. 사용자가 열어서 만들고 Merge commit으로 머지한다.
 - 링크에는 본문 전체를 넣는다. 줄이거나 `.md` 파일로 빼지 않는다.
-- PR 링크는 슬랙으로 링크만 보낸다(`~/.config/slack-send/send-text.sh`, 봇에 `chat:write` 필요). 본문 `.md` 파일은 보내지 않는다.
+- PR 링크는 슬랙으로 링크만, 코드 블록으로 보낸다(`~/.config/slack-send/send-text.sh --code "<링크>"`, 봇에 `chat:write` 필요). PR마다 메시지를 따로 보내고, 본문 `.md` 파일은 보내지 않는다.
+- 배포 위자드(`scripts/cloudflare-setup.sh`)와 배포 문서 수정은 PR 없이 `dev`에 바로 올린다.
 - **`dev` → `main` 링크는 사용자가 요청할 때만 준다.** 백엔드를 먼저, 프론트를 다음에 머지한다.
 - 디자인시스템 commitlint: 제목을 대문자로 시작하는 단어로 시작하면 거부된다(예: "Figma ..."). 소문자로 시작한다.
 - 디자인시스템 배포: feature → `dev` → `main`, `main`에서 "Version Packages" PR을 머지하면 GitHub Packages에 올라간다. 배포가 끝난 뒤에 프론트에서 버전을 올린다.
@@ -60,11 +61,13 @@
 
 ## 지금 상태와 다음 단계
 
-사용자가 하는 중:
+끝남: 도메인·Cloudflare 네임서버, 카카오 콘솔, Cloudflare Worker(`mongmong-front`) 실행 변수·레포 연결·빌드 변수, 디자인시스템 0.0.12, 프론트 릴리즈 자동 게시.
 
-1. 도메인을 Cloudflare에 넣고 `api.mongmong.today` → 서버 공인 IP (DNS only)
-2. 서버(백엔드 `docs/deploy.md`), 카카오 콘솔, Cloudflare Workers 설정 (이 레포 `docs/deploy.md`)
-3. 준비되면 `dev` → `main` 링크 요청 (백엔드 먼저)
+남은 순서 (자세한 것은 `TODO.md` "남은 것"):
+
+1. 백엔드 릴리즈 설정 PR 머지 → 백엔드 `dev` → `main` 머지 (이미지가 자동으로 올라감)
+2. 온프레미스 서버 정하기와 실행, `api` A 레코드(DNS only)
+3. 프론트 `dev` → `main` 머지 (Cloudflare가 빌드·배포하고 도메인을 붙임), `pnpm cf:setup check`
 4. 실제 기기 테스트 후 공개 출시. 안드로이드 앱은 `android/README.md` 순서로 올린다.
 
 받으면 할 일:
