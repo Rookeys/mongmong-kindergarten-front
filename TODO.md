@@ -36,6 +36,7 @@
 - [x] 프론트 릴리즈 자동 게시 설정 (#16)
 - [x] 백엔드 릴리즈 설정, 백엔드 `dev` → `main` 머지(#13): test·image 성공, 릴리즈 `v1.0.0` (2026-12-25)
 - [x] 프론트 `dev` → `main` 머지(#17): `https://mongmong.today` 배포, `assetlinks.json` 확인, 릴리즈 `v1.0.0` (2026-12-25)
+- [x] Always Use HTTPS, `www.mongmong.today` → `mongmong.today` 301 (DNS `www` AAAA `100::` Proxied + Redirect Rule, 2026-12-25)
 
 남은 것 (순서대로):
 
