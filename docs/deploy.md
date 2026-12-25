@@ -37,6 +37,8 @@
    | `ANDROID_CERT_SHA256`                    | 안드로이드 앱 서명 키 SHA-256 지문(콤마로 구분). 앱을 올린 뒤에 넣는다 (`android/README.md`) |
 
 6. **도메인 연결**: `wrangler.jsonc`의 `routes`에 `mongmong.today`가 Custom domain으로 들어 있어서 `main`이 처음 배포될 때 자동으로 붙는다. DNS 레코드와 인증서도 Cloudflare가 만든다. 그 전에 DNS에 `mongmong.today` A·CNAME 레코드가 있으면 지운다.
+   - **http → https**: SSL/TLS → Edge Certificates → Always Use HTTPS를 켠다.
+   - **www → 본 주소**: DNS에 `AAAA` `www` `100::` 레코드를 **Proxied(주황 구름)** 로 넣고(주소는 쓰지 않는 자리 표시용), Rules → Redirect Rules에서 Hostname이 `www.mongmong.today`이면 `concat("https://mongmong.today", http.request.uri.path)`로 301, Preserve query string 켜기.
 7. 카카오 개발자 콘솔(2025-12 바뀐 메뉴): **[앱] > [플랫폼 키] > [REST API 키]**에서 리다이렉트 URI에 `https://mongmong.today/api/auth/callback/kakao`를 추가하고, 같은 화면의 클라이언트 시크릿을 생성·활성화한다. 이 화면의 REST API 키와 클라이언트 시크릿 코드가 `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`이다. 사이트 도메인은 넣지 않아도 된다(JavaScript SDK와 공유 링크를 쓰지 않는다).
 8. 백엔드 `deploy/.env`의 `CORS_ORIGIN`이 `https://mongmong.today`인지 확인한다.
 

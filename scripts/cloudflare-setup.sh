@@ -139,6 +139,10 @@ step_check() {
   [[ "$code" == "200" ]] && ok "API health 200" || warn "API health: ${code:-연결 안 됨} (서버 설정 전이면 정상)"
   code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/auth/sign-in" || true)
   [[ "$code" == "200" ]] && ok "프론트 $SITE_URL 열림" || warn "프론트: ${code:-연결 안 됨} (main이 아직 배포 전이면 정상)"
+  code=$(curl -s -o /dev/null -w "%{redirect_url}" "http://$DOMAIN/" || true)
+  [[ "$code" == https://* ]] && ok "http → https 넘어감" || warn "http가 https로 넘어가지 않아요: SSL/TLS > Edge Certificates > Always Use HTTPS 켜기"
+  code=$(curl -s -o /dev/null -w "%{redirect_url}" "https://www.$DOMAIN/" || true)
+  [[ "$code" == "$SITE_URL/"* ]] && ok "www → $DOMAIN 넘어감" || warn "www가 본 주소로 넘어가지 않아요 (docs/deploy.md 도메인 연결)"
   code=$(curl -s "$SITE_URL/.well-known/assetlinks.json" | grep -c "today.mongmong.app" || true)
   [[ "$code" == "1" ]] && ok "assetlinks.json 있음" || warn "assetlinks.json 없음 (프론트 배포 전이면 정상)"
 }
